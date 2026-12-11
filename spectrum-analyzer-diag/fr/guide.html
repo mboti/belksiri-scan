@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide d’utilisation — Spectrum Analyzer Diag</title>
+<meta name="description" content="Guide d’utilisation complet de Spectrum Analyzer Diag pour iPad : installation du HackRF One, spectre, waterfall, démodulation, enregistrement et relecture IQ, empreintes radio, Pro, dépannage.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Spectrum Analyzer Diag">
+<meta property="og:title" content="Guide d’utilisation — Spectrum Analyzer Diag">
+<meta property="og:description" content="Guide d’utilisation complet de Spectrum Analyzer Diag pour iPad : installation du HackRF One, spectre, waterfall, démodulation, enregistrement et relecture IQ, empreintes radio, Pro, dépannage.">
+<meta property="og:url" content="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/fr/guide.html">
+<meta property="og:image" content="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/icon.png">
+<link rel="canonical" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/fr/guide.html">
+<link rel="alternate" hreflang="en" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/guide.html">
+<link rel="alternate" hreflang="fr" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/fr/guide.html">
+<link rel="alternate" hreflang="de" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/de/guide.html">
+<link rel="alternate" hreflang="es" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/es/guide.html">
+<link rel="alternate" hreflang="it" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/it/guide.html">
+<link rel="alternate" hreflang="pt-PT" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/pt/guide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/pt-br/guide.html">
+<link rel="alternate" hreflang="ru" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ru/guide.html">
+<link rel="alternate" hreflang="ar" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ar/guide.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/zh/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/guide.html">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../spectrum.css">
+<link rel="icon" type="image/png" sizes="256x256" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="../icon.png" alt="" width="26" height="26">
+      <span>Spectrum Analyzer <span class="accent">Diag</span></span>
+    </a>
+    <nav aria-label="Spectrum Analyzer Diag"><ul><li><a href="./">Accueil</a></li><li><a href="guide.html" aria-current="page">Guide d’utilisation</a></li><li><a href="support.html">Assistance</a></li><li><a href="privacy.html">Politique de confidentialité</a></li></ul></nav>
+    <details class="lang">
+      <summary aria-label="Langue">Français</summary>
+      <nav aria-label="Langue"><ul><li><a href="../guide.html" hreflang="en" lang="en">English</a></li><li><a href="../fr/guide.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../de/guide.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/guide.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/guide.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/guide.html" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="../pt-br/guide.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../ru/guide.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../ar/guide.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../zh/guide.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li></ul></nav>
+    </details>
+  </div>
+</header>
+
+<main id="main" class="wrap wide">
+<h1 id="top">Guide d’utilisation</h1>
+<p class="lead">Ce guide porte sur Spectrum Analyzer Diag 1.0.0 pour iPad, avec un HackRF One. Les libellés en <strong>gras</strong> sont ceux de l&rsquo;application en français ; l&rsquo;application peut aussi s&rsquo;afficher dans d&rsquo;autres langues (onglet Paramètres &rsaquo; Langue).</p>
+<p class="note">Captures d&rsquo;écran réalisées dans le simulateur iPad pendant la relecture d&rsquo;un enregistrement IQ : le simulateur n&rsquo;a pas d&rsquo;USB, aucun récepteur n&rsquo;y est donc branché.</p>
+<nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Sommaire</h2><ol><li><a href="#quick-start">Démarrage rapide</a></li><li><a href="#overview">Qu&rsquo;est-ce que Spectrum Analyzer Diag ?</a></li><li><a href="#hardware">Ce qu&rsquo;il vous faut</a></li><li><a href="#hackrf-one">Compatibilité avec le HackRF One</a></li><li><a href="#install">Installer l&rsquo;application</a></li><li><a href="#driver">Activer le pilote dans les Réglages de l&rsquo;iPad</a></li><li><a href="#connect">Brancher le HackRF One et le détecter</a></li><li><a href="#reception">Démarrer et arrêter la réception</a></li><li><a href="#frequency">Choisir la fréquence centrale</a></li><li><a href="#sample-rate">Choisir la fréquence d&rsquo;échantillonnage</a></li><li><a href="#span">Régler le span et zoomer</a></li><li><a href="#gain">Gains et amplificateur</a></li><li><a href="#spectrum">Lire le spectre</a></li><li><a href="#waterfall">Lire le waterfall</a></li><li><a href="#markers">Utiliser les marqueurs</a></li><li><a href="#peaks">Rechercher les crêtes</a></li><li><a href="#demodulation">Démodulation : AM, FM, NFM, WFM, USB, LSB</a></li><li><a href="#audio">Audio et squelch</a></li><li><a href="#presets">Préréglages de fréquence</a></li><li><a href="#recording">Enregistrer des signaux IQ</a></li><li><a href="#replay">Charger et relire un enregistrement</a></li><li><a href="#analysis">Analyser un signal</a></li><li><a href="#fingerprint-create">Créer une empreinte</a></li><li><a href="#library">La bibliothèque d&rsquo;empreintes</a></li><li><a href="#interference">Rechercher des interférences</a></li><li><a href="#free-pro">Version gratuite et Pro</a></li><li><a href="#buy-pro">Acheter Pro</a></li><li><a href="#restore">Restaurer les achats</a></li><li><a href="#privacy">Confidentialité</a></li><li><a href="#safety">Réception seulement et sécurité</a></li><li><a href="#troubleshooting">Dépannage</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#limitations">Limites connues de la version 1.0.0</a></li><li><a href="#contact">Contacter l&rsquo;assistance</a></li></ol></nav>
+
+<section id="quick-start">
+<h2>Démarrage rapide</h2>
+<ol>
+  <li>Installez Spectrum Analyzer Diag depuis l&rsquo;App Store et ouvrez-la une première fois.</li>
+  <li>Ouvrez <strong>Réglages</strong> sur l&rsquo;iPad &rsaquo; <strong>Spectrum Analyzer Diag</strong> &rsaquo; <strong>Pilotes</strong> et activez le pilote.</li>
+  <li>Branchez le HackRF One sur le port USB-C de l&rsquo;iPad.</li>
+  <li>Dans l&rsquo;application, ouvrez le menu des sources dans la barre de titre et choisissez <strong>HackRF</strong>. Attendez que <strong>HackRF prêt</strong> s&rsquo;affiche sous la barre de titre.</li>
+  <li>Touchez <strong>Démarrer</strong>. Le spectre et le waterfall apparaissent, centrés sur 100 MHz.</li>
+  <li>Touchez une station dans le spectre pour vous caler dessus, choisissez <strong>WFM</strong> dans l&rsquo;onglet <strong>Démodu.</strong> et touchez <strong>Démarrer</strong> dans cet onglet pour l&rsquo;écouter.</li>
+</ol>
+<p>Pas encore de matériel ? Choisissez <strong>Relecture de fichier IQ</strong> comme source et chargez un enregistrement : tout fonctionne de la même façon, sauf la réception en direct.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="overview">
+<h2>Qu&rsquo;est-ce que Spectrum Analyzer Diag ?</h2>
+<p>Spectrum Analyzer Diag transforme un iPad en analyseur de spectre radio. Un HackRF One reçoit les signaux radio ; l&rsquo;application les affiche sous forme de <strong>spectre</strong> (niveau en fonction de la fréquence) et de <strong>waterfall</strong> (le spectre au fil du temps), les démodule pour que vous puissiez les écouter, les mesure, les enregistre sous forme de fichiers IQ et en tire des empreintes radio que vous pourrez comparer plus tard.</p>
+<p>L&rsquo;écran comprend une barre de titre (source, <strong>Actualiser les périphériques</strong>, état), une barre d&rsquo;outils au-dessus des graphiques, le spectre au-dessus du waterfall, et les onglets de commande à gauche : <strong>Radio</strong>, <strong>DSP</strong>, <strong>Démodu.</strong>, <strong>Flux</strong>, <strong>Empreinte</strong>, <strong>État</strong>, <strong>Barre</strong> et <strong>Paramètres</strong>. Sur un écran étroit, les onglets s&rsquo;ouvrent depuis une poignée en bas.</p>
+<figure class="shot"><img src="../img/fr/hero.jpg" alt="Écran principal : onglets à gauche, barre d&rsquo;outils, spectre et waterfall" width="1032" height="1376" loading="lazy"><figcaption>L&rsquo;écran principal pendant la relecture d&rsquo;un enregistrement FM.</figcaption></figure>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="hardware">
+<h2>Ce qu&rsquo;il vous faut</h2>
+<ul>
+  <li><strong>iPad</strong> : un iPad équipé d&rsquo;une puce de la série M (M1 ou plus récente), sous iPadOS 16 ou version ultérieure. Ces iPad acceptent les pilotes USB (DriverKit), indispensables à la réception. Sur les autres iPad, l&rsquo;application relit tout de même les fichiers IQ.</li>
+  <li><strong>Récepteur</strong> : un HackRF One. Cette version prend en charge le HackRF One uniquement ; les récepteurs RTL-SDR ne sont pas pris en charge sur iPadOS dans la version 1.0.0.</li>
+  <li><strong>Câble ou adaptateur</strong> : le HackRF One possède un port micro-USB. Utilisez un câble USB-C vers micro-USB, ou un adaptateur USB-C avec un câble adapté. Préférez un câble de données court et de bonne qualité ; un hub convient s&rsquo;il transmet les données et fournit assez d&rsquo;alimentation.</li>
+  <li><strong>Antenne</strong> : une antenne adaptée à la bande que vous voulez recevoir, sur le connecteur d&rsquo;antenne du HackRF One.</li>
+</ul>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="hackrf-one">
+<h2>Compatibilité avec le HackRF One</h2>
+<p>L&rsquo;application dialogue avec le HackRF One grâce à son propre pilote USB, inclus dans l&rsquo;application. Elle utilise le récepteur tel quel : elle n&rsquo;émet jamais, et n&rsquo;écrit jamais dans son micrologiciel ni dans son CPLD. Les fréquences de 1 MHz à 6 GHz sont accessibles (avec Pro ; la version gratuite est limitée à la bande FM).</p>
+<p>Les fréquences d&rsquo;échantillonnage proposées pour le HackRF One sont 2, 4, 5, 8, 10, 12,5, 16 et 20 MS/s.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="install">
+<h2>Installer l&rsquo;application</h2>
+<p>Installez Spectrum Analyzer Diag depuis l&rsquo;App Store, puis ouvrez-la une première fois : iPadOS n&rsquo;affiche le pilote d&rsquo;une application dans les Réglages qu&rsquo;après la première ouverture de celle-ci. Aucun compte n&rsquo;est nécessaire, et aucune autre application n&rsquo;est requise.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="driver">
+<h2>Activer le pilote dans les Réglages de l&rsquo;iPad</h2>
+<ol>
+  <li>Ouvrez l&rsquo;application <strong>Réglages</strong> de l&rsquo;iPad.</li>
+  <li>Faites défiler la liste des applications jusqu&rsquo;à <strong>Spectrum Analyzer Diag</strong>.</li>
+  <li>Ouvrez <strong>Pilotes</strong> et activez le pilote.</li>
+</ol>
+<p>Cette opération ne se fait qu&rsquo;une fois. Quand aucun HackRF n&rsquo;est trouvé, l&rsquo;application affiche <strong>Ouvrir les Réglages</strong>, qui ouvre sa propre page dans les Réglages de l&rsquo;iPad : iPadOS ne permet pas à une application d&rsquo;ouvrir directement l&rsquo;interrupteur du pilote.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="connect">
+<h2>Brancher le HackRF One et le détecter</h2>
+<ol>
+  <li>Branchez le HackRF One sur le port USB-C de l&rsquo;iPad.</li>
+  <li>Choisissez <strong>HackRF</strong> dans le menu des sources de la barre de titre. L&rsquo;application recherche le récepteur et s&rsquo;y connecte automatiquement.</li>
+  <li>Pour relancer la recherche après l&rsquo;avoir branché, touchez <strong>Actualiser les périphériques</strong> dans la barre de titre.</li>
+</ol>
+<p>La ligne sous la barre de titre indique où en sont les choses :</p>
+<ul>
+  <li><strong>Vérification du pilote HackRF…</strong> puis <strong>HackRF détecté</strong>, <strong>Connexion au HackRF…</strong> et <strong>HackRF prêt</strong> : vous pouvez démarrer.</li>
+  <li><strong>Aucun HackRF détecté</strong> : le récepteur n&rsquo;est pas branché, ou le pilote n&rsquo;est pas activé (voir <a href="#tr-driver">Pilote non détecté</a>).</li>
+  <li><strong>HackRF retiré — rebranchez-le</strong> : le câble a été débranché.</li>
+  <li><strong>HackRF non pris en charge sur cet appareil</strong> : cet iPad ne peut pas utiliser de pilotes USB.</li>
+</ul>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="reception">
+<h2>Démarrer et arrêter la réception</h2>
+<p>Quand l&rsquo;état indique <strong>HackRF prêt</strong>, touchez <strong>Démarrer</strong> dans la barre d&rsquo;outils. Le bouton devient <strong>Arrêter</strong> ; touchez-le pour arrêter la réception. Si un enregistrement IQ est en cours, <strong>Arrêter</strong> termine d&rsquo;abord proprement l&rsquo;enregistrement, puis la réception.</p>
+<p>La barre d&rsquo;outils propose deux jeux d&rsquo;outils : la poignée à sa gauche bascule entre les outils de <strong>capture / relecture</strong> (Démarrer, Enregistrer, commandes de relecture) et les outils <strong>graphiques</strong> (mesures, échelle, crêtes, marqueurs).</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="frequency">
+<h2>Choisir la fréquence centrale</h2>
+<p>Dans l&rsquo;onglet <strong>Radio</strong>, la <strong>Fréquence centrale</strong> se modifie chiffre par chiffre :</p>
+<ul>
+  <li>touchez un chiffre et saisissez la nouvelle valeur au clavier, puis validez ;</li>
+  <li>faites glisser un chiffre vers le haut ou vers le bas pour le faire varier selon sa position ;</li>
+  <li>choisissez kHz, MHz ou GHz à côté pour changer l&rsquo;unité d&rsquo;affichage.</li>
+</ul>
+<p>Vous pouvez aussi <strong>toucher le spectre ou le waterfall</strong> : le centre se place sur la fréquence touchée et le zoom reste inchangé. Si un seul marqueur est actif, le toucher déplace plutôt ce marqueur.</p>
+<p>Dans la version gratuite, la fréquence centrale reste comprise entre 87,5 et 108 MHz ; une fréquence hors de cette bande propose Pro.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="sample-rate">
+<h2>Choisir la fréquence d&rsquo;échantillonnage</h2>
+<p>La <strong>Fréquence d&rsquo;échantillonnage</strong> est réglée sur <strong>Automatique</strong> par défaut : l&rsquo;application choisit la plus petite valeur qui couvre votre span, au moins 8 MS/s avec un HackRF One. Désactivez <strong>Automatique</strong> pour choisir vous-même 2, 4, 5, 8, 10, 12,5, 16 ou 20 MS/s. Environ 90&nbsp;% de la fréquence d&rsquo;échantillonnage constitue une bande passante exploitable.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="span">
+<h2>Régler le span et zoomer</h2>
+<p>Le <strong>Span</strong> est la largeur de spectre affichée (2 MHz par défaut) ; les fréquences de début et de fin s&rsquo;affichent à côté. Le span ne peut pas dépasser la fréquence d&rsquo;échantillonnage (20 MHz en mode automatique) ; s&rsquo;il doit être réduit, un message vous en informe.</p>
+<p>Sur le graphique : <strong>pincez</strong> pour zoomer, <strong>faites glisser</strong> pour vous déplacer le long des fréquences, <strong>touchez deux fois</strong> pour revoir le span complet. Dans les outils graphiques, <strong>Zoom</strong> revient aussi au span complet.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="gain">
+<h2>Gains et amplificateur</h2>
+<p>Pour le HackRF One, l&rsquo;onglet <strong>Radio</strong> propose :</p>
+<ul>
+  <li><strong>LNA</strong> : de 0 à 40 dB par pas de 8 dB (16 dB par défaut) ;</li>
+  <li><strong>VGA</strong> : de 0 à 62 dB par pas de 2 dB (16 dB par défaut) ;</li>
+  <li><strong>Amplificateur</strong> : l&rsquo;amplificateur RF intégré du HackRF One, désactivé par défaut ;</li>
+  <li><strong>Bias Tee</strong> : envoie une alimentation continue sur le connecteur d&rsquo;antenne, désactivé par défaut. Ne l&rsquo;activez que pour une antenne active ou un LNA externe qui en a besoin.</li>
+</ul>
+<p>Il n&rsquo;y a pas de contrôle automatique de gain (AGC) avec le HackRF One : réglez les gains à la main. Commencez bas, puis montez le LNA et ensuite le VGA jusqu&rsquo;à ce que les signaux ressortent nettement du bruit sans que tout le spectre ne monte, ce qui serait le signe d&rsquo;une saturation.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="spectrum">
+<h2>Lire le spectre</h2>
+<p>Le spectre montre le niveau reçu (en dB, verticalement) en fonction de la fréquence (horizontalement). Une station forme un pic ; le fond plat est le plancher de bruit.</p>
+<ul>
+  <li><strong>Infos</strong> (outils graphiques) affiche <strong>Fréquence de crête</strong>, <strong>Niveau de crête</strong>, <strong>Plancher de bruit</strong>, <strong>BW occupée</strong> et <strong>Puissance de canal</strong>.</li>
+  <li><strong>Échelle</strong> : <strong>Auto</strong> ajuste l&rsquo;échelle verticale au signal, <strong>Plage</strong> la règle entre 0 et &minus;120 dB, <strong>Réinitialiser</strong> rétablit les valeurs par défaut.</li>
+  <li><strong>Figer</strong> garde la trace actuelle à l&rsquo;écran pour comparaison ; <strong>Effacer</strong> la supprime.</li>
+  <li>Dans l&rsquo;onglet <strong>DSP</strong> : taille de FFT (512 à 16384), fenêtre (Hann par défaut), moyennage (désactivé ou exponentiel) et cadence d&rsquo;affichage.</li>
+</ul>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="waterfall">
+<h2>Lire le waterfall</h2>
+<p>Le waterfall montre le spectre au fil du temps : chaque nouvelle ligne apparaît en haut, et la couleur indique le niveau, du sombre (bruit) au clair (signal fort). Une station continue trace une bande verticale ; une émission brève laisse une trace courte.</p>
+<p>Dans l&rsquo;onglet <strong>DSP</strong>, vous pouvez changer la palette (Deep Spectrum, Jet, Turbo, Grayscale), la vitesse (5 à 60 lignes par seconde) et le nombre de lignes conservées. <strong>Effacer le waterfall</strong> le vide. Faites glisser la barre entre le spectre et le waterfall pour répartir l&rsquo;espace autrement.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="markers">
+<h2>Utiliser les marqueurs</h2>
+<p>Dans les outils graphiques, <strong>M1</strong> et <strong>M2</strong> activent ou désactivent deux marqueurs. Un marqueur indique la fréquence et le niveau à sa position, avec une moyenne glissante ; faites-le glisser pour le déplacer. Quand les deux marqueurs sont actifs, l&rsquo;écart de fréquence (&Delta;f) et de niveau entre eux s&rsquo;affiche.</p>
+<figure class="shot"><img src="../img/fr/analysis.jpg" alt="Deux marqueurs sur une station FM avec maintien des crêtes" width="1032" height="1376" loading="lazy"><figcaption>Marqueurs M1 et M2, maintien des crêtes et mesures.</figcaption></figure>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="peaks">
+<h2>Rechercher les crêtes</h2>
+<p><strong>Chercher</strong> place M1 sur la crête la plus forte au-dessus du seuil. <strong>Seuil</strong> règle ce seuil (&minus;140 à 0 dB). <strong>Maintien</strong> trace le niveau le plus élevé atteint à chaque fréquence, utile pour saisir les signaux brefs ; <strong>Réinitialiser le maintien</strong> le relance. <strong>Réinitialiser</strong> supprime tous les marqueurs.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="demodulation">
+<h2>Démodulation : AM, FM, NFM, WFM, USB, LSB</h2>
+<p>Dans l&rsquo;onglet <strong>Démodu.</strong>, choisissez un <strong>Mode</strong>, puis touchez <strong>Démarrer</strong> dans cet onglet (la réception ou la relecture doit déjà être en cours). Le canal démodulé apparaît comme une bande sur le spectre, centrée sur la fréquence centrale.</p>
+<ul>
+  <li><strong>WFM</strong> : radiodiffusion FM (180 kHz par défaut), avec <strong>Désaccentuation</strong> Europe 50&nbsp;&micro;s ou Amérique du Nord 75&nbsp;&micro;s.</li>
+  <li><strong>FM</strong> et <strong>NFM</strong> : FM à bande étroite, par exemple pour les radios bidirectionnelles.</li>
+  <li><strong>AM</strong> : bande aviation et radiodiffusion AM.</li>
+  <li><strong>USB</strong> et <strong>LSB</strong> : bande latérale unique, utilisée par les radioamateurs.</li>
+</ul>
+<p><strong>Largeur de bande du canal</strong> règle la largeur du canal démodulé, dans les limites propres à chaque mode.</p>
+<figure class="shot"><img src="../img/fr/demod.jpg" alt="Onglet Démodu. avec WFM en cours et la bande du canal sur le spectre" width="1032" height="1376" loading="lazy"><figcaption>Démodulation WFM d&rsquo;une station FM.</figcaption></figure>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="audio">
+<h2>Audio et squelch</h2>
+<p>Dans <strong>Audio et squelch</strong> : <strong>Gain audio</strong> (0 à 100&nbsp;%) et le bouton de sourdine règlent le volume. <strong>Squelch</strong> coupe le son tant que le signal reste sous le seuil que vous fixez (&minus;140 à 0 dBFS) ; le badge indique s&rsquo;il est ouvert ou fermé. Le volume de l&rsquo;iPad s&rsquo;applique également.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="presets">
+<h2>Préréglages de fréquence</h2>
+<p>Le bouton <strong>Préréglages RF</strong>, à côté de <strong>Fréquence centrale</strong>, ouvre un catalogue organisé par service, bande et canal : FM Broadcast, AM Broadcast, Airband VHF, ADS-B, Marine VHF, AIS, PMR446, ISM, LoRa, Wi-Fi, GSM, LTE, 5G NR, GNSS, Amateur Radio et NOAA APT. Recherchez par nom ou par fréquence, puis choisissez un canal : la fréquence centrale est réglée pour vous ; le mode, le span et la largeur de bande restent inchangés.</p>
+<p>Dans la version gratuite, le catalogue présente la bande FM, et une ligne rappelle que les autres bandes sont disponibles avec Pro. Les préréglages ne sont pas disponibles pendant la relecture d&rsquo;un fichier IQ, et le catalogue n&rsquo;est pas modifiable.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="recording">
+<h2>Enregistrer des signaux IQ</h2>
+<p>Pendant la réception, touchez <strong>Enregistrer</strong> dans la barre d&rsquo;outils. Une pastille affiche la durée et la taille écrite. Touchez <strong>Arrêter l&rsquo;enr.</strong> pour arrêter : le fichier est fermé proprement et sa description sauvegardée. Arrêter la réception arrête aussi proprement l&rsquo;enregistrement.</p>
+<ul>
+  <li>Chaque enregistrement est une paire de fichiers : un fichier <code>.iq</code> (échantillons IQ bruts, 8 bits signés, I et Q entrelacés) et un fichier <code>.json</code> avec ses informations (fréquence, fréquence d&rsquo;échantillonnage, date, récepteur).</li>
+  <li>Les enregistrements sont sauvegardés dans l&rsquo;espace de stockage de l&rsquo;application sur l&rsquo;iPad ; <strong>Choisir le dossier d&rsquo;enregistrement</strong>, dans l&rsquo;onglet <strong>Flux</strong>, permet de choisir un autre dossier.</li>
+  <li>Un enregistrement IQ occupe beaucoup de place : 2 octets par échantillon, soit environ 40 Mo par seconde à 20 MS/s. L&rsquo;application refuse de démarrer sans espace libre suffisant, et s&rsquo;arrête d&rsquo;elle-même si l&rsquo;espace vient à manquer, si le récepteur est retiré ou si l&rsquo;application passe en arrière-plan.</li>
+  <li>L&rsquo;enregistrement n&rsquo;est pas disponible pendant la relecture et, dans la version gratuite, il est limité à la bande FM.</li>
+</ul>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="replay">
+<h2>Charger et relire un enregistrement</h2>
+<p>Choisissez <strong>Relecture de fichier IQ</strong> comme source, puis touchez <strong>Charger</strong> et sélectionnez le fichier <code>.iq</code> ou <code>.json</code> d&rsquo;un enregistrement (l&rsquo;autre est retrouvé d&rsquo;après son nom). Les enregistrements de la liste <strong>Flux</strong> &rsaquo; <strong>Enregistrement et relecture</strong> ont aussi un bouton <strong>Charger</strong>.</p>
+<ul>
+  <li><strong>Lire</strong> lance la relecture ; <strong>Pause</strong> et <strong>Reprendre</strong> l&rsquo;interrompent et la poursuivent.</li>
+  <li><strong>Arrêter</strong> la termine et revient au début ; <strong>Redémarrer</strong> la relance depuis le début.</li>
+  <li><strong>&lt;&lt; 10s</strong> et <strong>&gt;&gt; 10s</strong> reculent ou avancent de dix secondes ; le curseur sur le spectre permet d&rsquo;aller à n&rsquo;importe quelle position.</li>
+</ul>
+<p>Pendant la relecture, la fréquence et la fréquence d&rsquo;échantillonnage proviennent de l&rsquo;enregistrement, et les commandes du récepteur sont masquées. La démodulation, les mesures et les empreintes fonctionnent comme en réception directe. Dans la version gratuite, un enregistrement centré hors de la bande FM propose Pro.</p>
+<figure class="shot"><img src="../img/fr/replay_panel.jpg" alt="Commandes de relecture et onglet Flux pendant la relecture" width="1032" height="1376" loading="lazy"><figcaption>Commandes de relecture et état du flux.</figcaption></figure>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="analysis">
+<h2>Analyser un signal</h2>
+<p>Pour une lecture rapide, activez <strong>Infos</strong> : fréquence et niveau de crête, plancher de bruit, bande occupée et puissance de canal sont mis à jour en continu. Placez les marqueurs sur les parties qui vous intéressent pour lire leur fréquence et leur niveau exacts.</p>
+<p>L&rsquo;onglet <strong>Empreinte</strong> &rsaquo; <strong>Analyser</strong> va plus loin : il observe le signal pendant un moment et mesure notamment la bande occupée, les largeurs de bande à 3 dB et à 6 dB, un rapport signal sur bruit relatif, le rapport cyclique et les salves. L&rsquo;application ne reconnaît pas automatiquement la modulation.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="fingerprint-create">
+<h2>Créer une empreinte</h2>
+<p>Une empreinte radio est une description d&rsquo;un signal, construite à partir de plusieurs captures, que vous pouvez comparer aux réceptions ultérieures.</p>
+<ol>
+  <li>Calez-vous sur le signal (en direct ou en relecture) et ouvrez <strong>Empreinte</strong> &rsaquo; <strong>Nouvelle signature</strong>.</li>
+  <li><strong>Décrire</strong> : donnez-lui un nom et une catégorie ; activez <strong>Région fréquentielle</strong> pour la limiter à une partie du spectre.</li>
+  <li><strong>Acquérir</strong> : touchez <strong>Démarrer</strong> et gardez la même fréquence pendant que l&rsquo;application observe le signal en plusieurs passes.</li>
+  <li><strong>Vérifier</strong> : contrôlez le score de qualité et le nombre de captures acceptées ; <strong>Redémarrer</strong> si la qualité est trop faible.</li>
+  <li><strong>Enregistrer l&rsquo;empreinte</strong> : elle rejoint votre bibliothèque.</li>
+</ol>
+<figure class="shot"><img src="../img/fr/signature.jpg" alt="Étape Vérifier d&rsquo;une nouvelle empreinte avec son score de qualité" width="1032" height="1376" loading="lazy"><figcaption>Une nouvelle empreinte, prête à être enregistrée.</figcaption></figure>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="library">
+<h2>La bibliothèque d&rsquo;empreintes</h2>
+<p><strong>Empreinte</strong> &rsaquo; <strong>Bibliothèque</strong> liste vos empreintes. Recherchez par nom, catégorie ou description, filtrez par catégorie et ouvrez-en une pour voir ses détails (fréquence, largeur, captures, qualité). <strong>Modifier</strong> et <strong>Supprimer</strong> permettent de les gérer ; <strong>Exporter</strong> sauvegarde une empreinte dans un fichier <code>.rffp</code>, et <strong>Importer</strong> en ajoute une à la bibliothèque.</p>
+<figure class="shot"><img src="../img/fr/library.jpg" alt="Bibliothèque d&rsquo;empreintes avec une empreinte enregistrée et ses détails" width="1032" height="1376" loading="lazy"><figcaption>La bibliothèque et les détails d&rsquo;une empreinte.</figcaption></figure>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="interference">
+<h2>Rechercher des interférences</h2>
+<p>Votre bibliothèque peut contenir les signaux que vous connaissez déjà, y compris des sources d&rsquo;interférence. Pour savoir si un signal reçu correspond à l&rsquo;un d&rsquo;eux, ouvrez <strong>Empreinte</strong> &rsaquo; <strong>Analyser</strong> et touchez <strong>Démarrer l&rsquo;analyse</strong>. L&rsquo;application observe le signal, construit son empreinte et la compare à la bibliothèque. Le résultat indique la correspondance la plus proche et sa similarité, ou <strong>Brouilleur inconnu</strong> si rien n&rsquo;est assez proche ; <strong>Pourquoi ce résultat ?</strong> l&rsquo;explique.</p>
+<p>La comparaison est <strong>expérimentale et non étalonnée sur le terrain</strong> : servez-vous-en comme d&rsquo;un indice, et confirmez avec le spectre, le waterfall et vos propres mesures.</p>
+<figure class="shot"><img src="../img/fr/identify.jpg" alt="Résultat d&rsquo;analyse comparant le signal reçu à la bibliothèque" width="1032" height="1376" loading="lazy"><figcaption>Un résultat d&rsquo;analyse comparé à la bibliothèque.</figcaption></figure>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="free-pro">
+<h2>Version gratuite et Pro</h2>
+<ul>
+  <li><strong>Gratuite</strong> : toutes les fonctions (spectre, waterfall, démodulation, mesures, enregistrement, relecture, empreintes) dans la bande de radiodiffusion FM, 87,5&ndash;108 MHz.</li>
+  <li><strong>Pro</strong> : les mêmes fonctions sur toutes les fréquences prises en charge par votre HackRF One.</li>
+</ul>
+<p>Quand une action nécessite Pro (une fréquence, un span, un préréglage ou un enregistrement hors de la bande), une fenêtre l&rsquo;explique et propose Pro ; <strong>Continuer en FM</strong> la ferme.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="buy-pro">
+<h2>Acheter Pro</h2>
+<p>Touchez <strong>Déverrouiller Pro</strong> dans la fenêtre, ou dans <strong>Paramètres</strong> &rsaquo; <strong>Spectrum Analyzer Diag Pro</strong>. Le prix affiché est celui de l&rsquo;App Store de votre pays. L&rsquo;achat se fait une seule fois, sans abonnement, auprès d&rsquo;Apple ; Pro est actif dès qu&rsquo;Apple le confirme.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="restore">
+<h2>Restaurer les achats</h2>
+<p>Sur un autre iPad connecté au même compte Apple, ou après avoir réinstallé l&rsquo;application, touchez <strong>Restaurer les achats</strong> dans la fenêtre d&rsquo;achat ou dans <strong>Paramètres</strong> &rsaquo; <strong>Spectrum Analyzer Diag Pro</strong>. Les remboursements sont gérés par Apple sur <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="privacy">
+<h2>Confidentialité</h2>
+<p>Spectrum Analyzer Diag ne collecte aucune donnée personnelle : ni compte, ni publicité, ni mesure d&rsquo;audience, ni suivi. Les signaux sont traités sur l&rsquo;iPad ; enregistrements, empreintes et réglages y restent. L&rsquo;application n&rsquo;établit elle-même aucune connexion réseau, en dehors de l&rsquo;App Store d&rsquo;Apple pour l&rsquo;achat. Les détails figurent dans la <a href="privacy.html">Politique de confidentialité</a>.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="safety">
+<h2>Réception seulement et sécurité</h2>
+<ul>
+  <li>Spectrum Analyzer Diag <strong>fait uniquement de la réception</strong> : elle n&rsquo;émet jamais aucun signal.</li>
+  <li>Elle n&rsquo;effectue jamais d&rsquo;émission (TX), de mise à jour du micrologiciel, de flashage ni d&rsquo;opération sur le CPLD du HackRF One : ces fonctions sont volontairement absentes.</li>
+  <li><strong>Bias Tee</strong> applique une tension continue sur le connecteur d&rsquo;antenne : ne l&rsquo;activez que pour un équipement conçu pour cela.</li>
+  <li>La réception est soumise à la loi de votre pays : certaines transmissions ne peuvent pas être écoutées, enregistrées ou divulguées.</li>
+</ul>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="troubleshooting">
+<h2>Dépannage</h2>
+<h3 id="tr-driver">Le pilote n&rsquo;est pas détecté</h3>
+<p>L&rsquo;état indique <strong>Aucun HackRF détecté</strong> alors que le récepteur est branché : ouvrez Réglages de l&rsquo;iPad &rsaquo; Spectrum Analyzer Diag &rsaquo; Pilotes et vérifiez que le pilote est activé. Si l&rsquo;application n&rsquo;apparaît pas dans les Réglages, ouvrez-la une fois et regardez de nouveau. Débranchez et rebranchez ensuite le HackRF One, puis touchez <strong>Actualiser les périphériques</strong>.</p>
+<h3 id="tr-hackrf">Le HackRF One n&rsquo;est pas détecté</h3>
+<ul>
+  <li>Vérifiez que le câble transmet les données (certains câbles ne font que charger) et qu&rsquo;il est bien branché aux deux extrémités.</li>
+  <li>Essayez sans hub, ou avec un autre câble ou adaptateur.</li>
+  <li>Vérifiez que les voyants du HackRF One s&rsquo;allument quand il est branché.</li>
+  <li>Débranchez-le, attendez quelques secondes, rebranchez-le et touchez <strong>Actualiser les périphériques</strong>.</li>
+</ul>
+<h3 id="tr-spectrum">Pas de spectre</h3>
+<ul>
+  <li>Vérifiez que l&rsquo;état indique <strong>HackRF prêt</strong>, puis touchez <strong>Démarrer</strong>.</li>
+  <li>Spectre presque plat : montez le LNA puis le VGA, vérifiez l&rsquo;antenne, ou essayez la bande FM, où les stations sont puissantes.</li>
+  <li>Spectre illisible : touchez <strong>Auto</strong> dans les outils graphiques, ou <strong>Réinitialiser</strong>.</li>
+  <li><strong>Figer</strong> est peut-être activé : touchez-le de nouveau.</li>
+</ul>
+<h3 id="tr-audio">Pas de son</h3>
+<ul>
+  <li>Vérifiez qu&rsquo;un mode est choisi dans <strong>Démodu.</strong> et que <strong>Démarrer</strong> a été touché dans cet onglet.</li>
+  <li>Vérifiez le <strong>Gain audio</strong>, le bouton de sourdine et le volume de l&rsquo;iPad.</li>
+  <li>Désactivez le <strong>Squelch</strong>, ou abaissez son seuil.</li>
+  <li>Vérifiez que le canal démodulé (la bande sur le spectre) est bien sur le signal, et que le mode lui convient (WFM pour la radio FM).</li>
+</ul>
+<h3 id="tr-usb">Déconnexion USB</h3>
+<p>Si le câble est débranché, l&rsquo;état indique <strong>HackRF retiré — rebranchez-le</strong>, la réception s&rsquo;arrête et tout enregistrement en cours est fermé proprement. Rebranchez le récepteur, attendez <strong>HackRF prêt</strong> et touchez de nouveau <strong>Démarrer</strong>.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="faq">
+<h2>Questions fréquentes</h2>
+<h3>Fonctionne-t-elle sans HackRF One ?</h3>
+<p>Oui, pour la relecture de fichiers IQ : choisissez <strong>Relecture de fichier IQ</strong> et chargez un enregistrement. La réception en direct nécessite un HackRF One.</p>
+<h3>Puis-je utiliser un récepteur RTL-SDR ?</h3>
+<p>Non. La version 1.0.0 pour iPadOS prend en charge le HackRF One uniquement.</p>
+<h3>L&rsquo;application peut-elle émettre ?</h3>
+<p>Non. Elle fait uniquement de la réception, et n&rsquo;écrit jamais dans le micrologiciel du récepteur.</p>
+<h3>Pro est-il un abonnement ?</h3>
+<p>Non. C&rsquo;est un achat unique, que vous pouvez restaurer sur vos iPad connectés au même compte Apple.</p>
+<h3>Faut-il un compte ou une connexion Internet ?</h3>
+<p>Aucun compte. Internet n&rsquo;est nécessaire que pour l&rsquo;App Store, afin d&rsquo;acheter ou de restaurer Pro.</p>
+<h3>Où sont mes enregistrements ?</h3>
+<p>Dans l&rsquo;espace de stockage de l&rsquo;application sur l&rsquo;iPad, ou dans le dossier choisi avec <strong>Choisir le dossier d&rsquo;enregistrement</strong> ; l&rsquo;onglet <strong>Flux</strong> les liste.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="limitations">
+<h2>Limites connues de la version 1.0.0</h2>
+<ul>
+  <li>Les récepteurs RTL-SDR ne sont pas pris en charge sur iPadOS.</li>
+  <li>Pas de contrôle automatique de gain (AGC) avec le HackRF One.</li>
+  <li>Pas de mode CW ; pas de reconnaissance automatique de la modulation.</li>
+  <li>Le catalogue de préréglages de fréquence n&rsquo;est pas modifiable, et vous ne pouvez pas enregistrer vos propres préréglages.</li>
+  <li>La relecture ne tourne pas en boucle.</li>
+  <li>Les enregistrements conservés dans l&rsquo;espace de stockage propre à l&rsquo;application n&rsquo;apparaissent pas dans l&rsquo;app Fichiers.</li>
+  <li>Les journaux peuvent être copiés depuis la console, mais pas sauvegardés dans un fichier.</li>
+  <li>Quelques libellés restent en anglais dans toutes les langues (noms des palettes du waterfall, &lt;&lt; 10s / &gt;&gt; 10s), et la ligne de détail technique sous la barre de titre est en français.</li>
+  <li>La comparaison d&rsquo;empreintes est expérimentale et non étalonnée sur le terrain.</li>
+</ul>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<section id="contact">
+<h2>Contacter l&rsquo;assistance</h2>
+<p>Écrivez à <a href="mailto:mboti.dev@gmail.com">mboti.dev@gmail.com</a>. Indiquez le modèle de votre iPad et sa version d&rsquo;iPadOS, la version de l&rsquo;application, la façon dont le HackRF One est branché, et ce que vous avez constaté. La page <a href="support.html">Assistance</a> liste les informations utiles.</p>
+<p class="top"><a href="#top">Haut de page</a></p>
+</section>
+
+<p class="note trademark">HackRF est une marque de Great Scott Gadgets. Spectrum Analyzer Diag n&rsquo;est ni affiliée à Great Scott Gadgets, ni approuvée par cette société.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Spectrum Analyzer Diag"><ul><li><a href="./">Accueil</a></li><li><a href="guide.html" aria-current="page">Guide d’utilisation</a></li><li><a href="support.html">Assistance</a></li><li><a href="privacy.html">Politique de confidentialité</a></li></ul></nav>
+    <p>&copy; 2026 Belksiri. Tous droits réservés.</p>
+  </div>
+</footer>
+
+</body>
+</html>

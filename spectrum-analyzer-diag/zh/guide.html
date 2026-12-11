@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用户指南 — Spectrum Analyzer Diag</title>
+<meta name="description" content="Spectrum Analyzer Diag for iPad 完整用户指南：HackRF One 设置、频谱、瀑布图、解调、IQ 录制与回放、射频指纹、Pro 以及故障排除。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Spectrum Analyzer Diag">
+<meta property="og:title" content="用户指南 — Spectrum Analyzer Diag">
+<meta property="og:description" content="Spectrum Analyzer Diag for iPad 完整用户指南：HackRF One 设置、频谱、瀑布图、解调、IQ 录制与回放、射频指纹、Pro 以及故障排除。">
+<meta property="og:url" content="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/zh/guide.html">
+<meta property="og:image" content="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/icon.png">
+<link rel="canonical" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/zh/guide.html">
+<link rel="alternate" hreflang="en" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/guide.html">
+<link rel="alternate" hreflang="fr" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/fr/guide.html">
+<link rel="alternate" hreflang="de" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/de/guide.html">
+<link rel="alternate" hreflang="es" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/es/guide.html">
+<link rel="alternate" hreflang="it" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/it/guide.html">
+<link rel="alternate" hreflang="pt-PT" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/pt/guide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/pt-br/guide.html">
+<link rel="alternate" hreflang="ru" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ru/guide.html">
+<link rel="alternate" hreflang="ar" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ar/guide.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/zh/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/guide.html">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../spectrum.css">
+<link rel="icon" type="image/png" sizes="256x256" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="../icon.png" alt="" width="26" height="26">
+      <span>Spectrum Analyzer <span class="accent">Diag</span></span>
+    </a>
+    <nav aria-label="Spectrum Analyzer Diag"><ul><li><a href="./">首页</a></li><li><a href="guide.html" aria-current="page">用户指南</a></li><li><a href="support.html">支持</a></li><li><a href="privacy.html">隐私政策</a></li></ul></nav>
+    <details class="lang">
+      <summary aria-label="语言">简体中文</summary>
+      <nav aria-label="语言"><ul><li><a href="../guide.html" hreflang="en" lang="en">English</a></li><li><a href="../fr/guide.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../de/guide.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/guide.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/guide.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/guide.html" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="../pt-br/guide.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../ru/guide.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../ar/guide.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../zh/guide.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li></ul></nav>
+    </details>
+  </div>
+</header>
+
+<main id="main" class="wrap wide">
+<h1 id="top">用户指南</h1>
+<p class="lead">本指南介绍搭配 HackRF One 使用的 Spectrum Analyzer Diag 1.0.0 for iPad。<strong>粗体</strong>标签为应用简体中文界面中的名称；应用也可以显示为其他语言（设置标签页 &rsaquo; 语言）。</p>
+<p class="note">截图拍摄于 iPad 模拟器中回放 IQ 录制文件时：模拟器没有 USB，因此截图中未连接任何接收机。</p>
+<nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">目录</h2><ol><li><a href="#quick-start">快速入门</a></li><li><a href="#overview">什么是 Spectrum Analyzer Diag</a></li><li><a href="#hardware">所需条件</a></li><li><a href="#hackrf-one">HackRF One 兼容性</a></li><li><a href="#install">安装应用</a></li><li><a href="#driver">在 iPad 设置中启用驱动</a></li><li><a href="#connect">连接并检测 HackRF One</a></li><li><a href="#reception">开始和停止接收</a></li><li><a href="#frequency">选择中心频率</a></li><li><a href="#sample-rate">选择采样率</a></li><li><a href="#span">设置扫宽和缩放</a></li><li><a href="#gain">增益和放大器</a></li><li><a href="#spectrum">读取频谱</a></li><li><a href="#waterfall">读取瀑布图</a></li><li><a href="#markers">使用标记</a></li><li><a href="#peaks">查找峰值</a></li><li><a href="#demodulation">解调：AM、FM、NFM、WFM、USB、LSB</a></li><li><a href="#audio">音频和静噪</a></li><li><a href="#presets">频率预设</a></li><li><a href="#recording">录制 IQ 信号</a></li><li><a href="#replay">加载和回放录制文件</a></li><li><a href="#analysis">分析信号</a></li><li><a href="#fingerprint-create">创建指纹</a></li><li><a href="#library">指纹库</a></li><li><a href="#interference">排查干扰</a></li><li><a href="#free-pro">免费版与 Pro</a></li><li><a href="#buy-pro">购买 Pro</a></li><li><a href="#restore">恢复购买</a></li><li><a href="#privacy">隐私</a></li><li><a href="#safety">仅接收与安全</a></li><li><a href="#troubleshooting">故障排除</a></li><li><a href="#faq">常见问题</a></li><li><a href="#limitations">1.0.0 版的已知限制</a></li><li><a href="#contact">联系支持</a></li></ol></nav>
+
+<section id="quick-start">
+<h2>快速入门</h2>
+<ol>
+  <li>从 App Store 安装 Spectrum Analyzer Diag 并打开一次。</li>
+  <li>打开 iPad 的<strong>设置</strong> &rsaquo; <strong>Spectrum Analyzer Diag</strong> &rsaquo; <strong>驱动程序</strong>，打开驱动开关。</li>
+  <li>将 HackRF One 连接到 iPad 的 USB-C 端口。</li>
+  <li>在应用中，打开标题栏中的信号源菜单并选择 <strong>HackRF</strong>。等待标题栏下方显示 <strong>HackRF 已就绪</strong>。</li>
+  <li>轻点<strong>开始</strong>。频谱和瀑布图随即出现，以 100 MHz 为中心。</li>
+  <li>在频谱中轻点一个电台以调谐到该电台，在<strong>解调</strong>标签页中选择 <strong>WFM</strong>，然后轻点该标签页中的<strong>开始</strong>即可收听。</li>
+</ol>
+<p>还没有硬件？选择 <strong>IQ 文件回放</strong>作为信号源并加载一个录制文件：除实时接收外，其他功能的使用方式完全相同。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="overview">
+<h2>什么是 Spectrum Analyzer Diag</h2>
+<p>Spectrum Analyzer Diag 将 iPad 变成一台无线电频谱分析仪。HackRF One 接收无线电信号；应用将其显示为<strong>频谱</strong>（电平随频率变化）和<strong>瀑布图</strong>（频谱随时间变化），对其进行解调以便收听，对其进行测量，将其录制为 IQ 文件，并生成可供日后比较的射频指纹。</p>
+<p>屏幕包括标题栏（信号源、<strong>刷新设备</strong>、状态）、图形上方的工具栏、位于瀑布图上方的频谱，以及左侧的控制标签页：<strong>射频</strong>、<strong>DSP</strong>、<strong>解调</strong>、<strong>数据流</strong>、<strong>指纹</strong>、<strong>状态</strong>、<strong>工具栏</strong>和<strong>设置</strong>。在较窄的屏幕上，标签页从底部的拉手打开。</p>
+<figure class="shot"><img src="../img/zh/hero.jpg" alt="主屏幕：左侧的标签页、工具栏、频谱和瀑布图" width="1032" height="1376" loading="lazy"><figcaption>回放 FM 录制文件时的主屏幕。</figcaption></figure>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="hardware">
+<h2>所需条件</h2>
+<ul>
+  <li><strong>iPad</strong>：一台搭载 M 系列芯片（M1 或更新）并运行 iPadOS 16 或更高版本的 iPad。这些 iPad 支持接收所需的 USB 驱动（DriverKit）。在其他 iPad 上，应用仍可回放 IQ 文件。</li>
+  <li><strong>接收机</strong>：一台 HackRF One。此版本仅支持 HackRF One；1.0.0 版在 iPadOS 上不支持 RTL-SDR 接收机。</li>
+  <li><strong>线缆或转接器</strong>：HackRF One 使用 micro-USB 端口。请使用 USB-C 转 micro-USB 线缆，或 USB-C 转接器加合适的线缆。建议使用短而优质的数据线；集线器只要能传输数据并提供足够的电力即可使用。</li>
+  <li><strong>天线</strong>：适合您想接收的频段的天线，接在 HackRF One 的天线接口上。</li>
+</ul>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="hackrf-one">
+<h2>HackRF One 兼容性</h2>
+<p>应用通过其自带的 USB 驱动与 HackRF One 通信。它按原样使用接收机：从不发射信号，也从不写入其固件或 CPLD。可调谐频率范围为 1 MHz 至 6 GHz（需 Pro；免费版仅限 FM 频段）。</p>
+<p>HackRF One 可用的采样率为 2、4、5、8、10、12.5、16 和 20 MS/s。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="install">
+<h2>安装应用</h2>
+<p>从 App Store 安装 Spectrum Analyzer Diag，然后打开一次：只有在应用打开过之后，iPadOS 才会在设置中列出该应用的驱动。无需账户，也无需安装其他应用。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="driver">
+<h2>在 iPad 设置中启用驱动</h2>
+<ol>
+  <li>打开 iPad 的<strong>设置</strong> App。</li>
+  <li>在应用列表中滚动找到 <strong>Spectrum Analyzer Diag</strong>。</li>
+  <li>打开<strong>驱动程序</strong>，然后打开驱动开关。</li>
+</ol>
+<p>此操作只需进行一次。如果未找到 HackRF，应用会显示<strong>打开设置</strong>，它会打开本应用在 iPad 设置中的页面：iPadOS 不允许应用直接打开驱动开关。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="connect">
+<h2>连接并检测 HackRF One</h2>
+<ol>
+  <li>将 HackRF One 连接到 iPad 的 USB-C 端口。</li>
+  <li>在标题栏的信号源菜单中选择 <strong>HackRF</strong>。应用会查找接收机并自动连接。</li>
+  <li>插入后如需重新搜索，请轻点标题栏中的<strong>刷新设备</strong>。</li>
+</ol>
+<p>标题栏下方的状态行会告诉您当前情况：</p>
+<ul>
+  <li><strong>正在检查 HackRF 驱动…</strong>，然后是<strong>已检测到 HackRF</strong>、<strong>正在连接 HackRF…</strong>和 <strong>HackRF 已就绪</strong>：可以开始了。</li>
+  <li><strong>未检测到 HackRF</strong>：接收机未连接，或驱动未启用（请参阅<a href="#tr-driver">未检测到驱动</a>）。</li>
+  <li><strong>HackRF 已移除，请重新连接</strong>：线缆已断开。</li>
+  <li><strong>此设备不支持 HackRF</strong>：此 iPad 无法使用 USB 驱动。</li>
+</ul>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="reception">
+<h2>开始和停止接收</h2>
+<p>当状态显示 <strong>HackRF 已就绪</strong>时，轻点工具栏中的<strong>开始</strong>。按钮会变为<strong>停止</strong>；轻点它即可停止接收。如果正在进行 IQ 录制，<strong>停止</strong>会先正确结束录制，然后再停止接收。</p>
+<p>工具栏有两组工具：其左侧的选择器可在<strong>采集 / 回放</strong>（开始、录制、回放控制）和<strong>图形</strong>（测量、标度、峰值、标记）之间切换。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="frequency">
+<h2>选择中心频率</h2>
+<p>在<strong>射频</strong>标签页中，<strong>中心频率</strong>按位编辑：</p>
+<ul>
+  <li>轻点某一位数字，用键盘输入新值，然后确认；</li>
+  <li>向上或向下拖动某一位数字，按该位的位值步进；</li>
+  <li>在旁边选择 kHz、MHz 或 GHz 以更改显示单位。</li>
+</ul>
+<p>您也可以<strong>轻点频谱或瀑布图</strong>：中心频率会移到您轻点的频率，缩放保持不变。如果恰好打开了一个标记，轻点会改为移动该标记。</p>
+<p>在免费版中，中心频率限制在 87.5&ndash;108 MHz 以内；设置频段之外的频率时会提示升级到 Pro。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="sample-rate">
+<h2>选择采样率</h2>
+<p><strong>采样率</strong>默认设为<strong>自动</strong>：应用会选择能覆盖您所设扫宽的最小采样率，使用 HackRF One 时至少为 8 MS/s。关闭<strong>自动</strong>后，可自行选择 2、4、5、8、10、12.5、16 或 20 MS/s。可用带宽约为采样率的 90&nbsp;%。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="span">
+<h2>设置扫宽和缩放</h2>
+<p><strong>扫宽</strong>是显示的频谱宽度（默认 2 MHz）；起始频率和终止频率显示在其旁边。扫宽不能超过采样率（自动模式下为 20 MHz）；如果必须缩小扫宽，会有消息提示您。</p>
+<p>在图形上：<strong>双指捏合</strong>进行缩放，<strong>拖动</strong>沿频率移动，<strong>轻点两下</strong>重新显示完整扫宽。在<strong>图形</strong>工具中，<strong>缩放</strong>也会恢复到完整扫宽。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="gain">
+<h2>增益和放大器</h2>
+<p>对于 HackRF One，<strong>射频</strong>标签页提供：</p>
+<ul>
+  <li><strong>LNA</strong>：0 至 40 dB，步进 8 dB（默认 16 dB）；</li>
+  <li><strong>VGA</strong>：0 至 62 dB，步进 2 dB（默认 16 dB）；</li>
+  <li><strong>放大器</strong>：HackRF One 内置的射频放大器，默认关闭；</li>
+  <li><strong>Bias Tee</strong>：向天线接口输送直流电源，默认关闭。仅在有源天线或需要供电的外置 LNA 时才打开。</li>
+</ul>
+<p>使用 HackRF One 时没有自动增益控制（AGC）：请手动设置增益。先从低值开始，依次提高 LNA 和 VGA，直到信号明显高出噪声，而整个频谱没有整体抬升（整体抬升是过载的迹象）。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="spectrum">
+<h2>读取频谱</h2>
+<p>频谱显示接收电平（纵轴，单位 dB）随频率（横轴）的变化。电台表现为一个峰值；平坦的底部是噪声基底。</p>
+<ul>
+  <li><strong>信息</strong>（图形工具）显示<strong>峰值频率</strong>、<strong>峰值电平</strong>、<strong>噪声基底</strong>、<strong>占用带宽</strong>和<strong>信道功率</strong>。</li>
+  <li><strong>标度</strong>：<strong>自动</strong>使纵向标度适应信号，<strong>范围</strong>将其设置在 0 至 &minus;120 dB 之间，<strong>重置</strong>恢复默认值。</li>
+  <li><strong>冻结</strong>将当前迹线保留在屏幕上以供比较；<strong>清除</strong>将其移除。</li>
+  <li>在 <strong>DSP</strong> 标签页中：FFT 大小（512 至 16384）、窗函数（默认 Hann）、平均（关闭或指数平均）和帧率。</li>
+</ul>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="waterfall">
+<h2>读取瀑布图</h2>
+<p>瀑布图显示频谱随时间的变化：每一新行出现在顶部，颜色表示电平，从暗（噪声）到亮（强信号）。持续发射的电台会形成一条竖直条纹；短暂的发射会留下一段短迹线。</p>
+<p>在 <strong>DSP</strong> 标签页中，您可以更改调色板（Deep Spectrum、Jet、Turbo、Grayscale）、速度（每秒 5 至 60 行）以及保留的行数。<strong>清除瀑布图</strong>会将其清空。拖动频谱和瀑布图之间的分隔条可以重新分配空间。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="markers">
+<h2>使用标记</h2>
+<p>在图形工具中，<strong>M1</strong> 和 <strong>M2</strong> 用于打开或关闭两个标记。标记显示其所在位置的频率和电平，并带有滑动平均；拖动即可移动标记。两个标记都打开时，会显示它们之间的频率差（&Delta;f）和电平差。</p>
+<figure class="shot"><img src="../img/zh/analysis.jpg" alt="FM 电台上的两个标记及峰值保持" width="1032" height="1376" loading="lazy"><figcaption>标记 M1 和 M2、峰值保持及测量结果。</figcaption></figure>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="peaks">
+<h2>查找峰值</h2>
+<p><strong>查找</strong>将 M1 移到高于阈值的最强峰值处。<strong>阈值</strong>用于设置该阈值（&minus;140 至 0 dB）。<strong>保持</strong>绘制每个频率上达到过的最高电平，便于捕捉短暂信号；<strong>重置保持</strong>重新开始保持。<strong>重置</strong>移除所有标记。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="demodulation">
+<h2>解调：AM、FM、NFM、WFM、USB、LSB</h2>
+<p>在<strong>解调</strong>标签页中选择一种<strong>模式</strong>，然后轻点该标签页中的<strong>开始</strong>（接收或回放必须已在运行）。解调信道会以一条带状区域显示在频谱上，以中心频率为中心。</p>
+<ul>
+  <li><strong>WFM</strong>：FM 广播电台（默认 180 kHz），<strong>去加重</strong>可选欧洲 50&nbsp;&micro;s 或北美 75&nbsp;&micro;s。</li>
+  <li><strong>FM</strong> 和 <strong>NFM</strong>：窄带 FM，例如对讲机。</li>
+  <li><strong>AM</strong>：航空频段和 AM 广播。</li>
+  <li><strong>USB</strong> 和 <strong>LSB</strong>：单边带，供业余无线电爱好者使用。</li>
+</ul>
+<p><strong>信道带宽</strong>在各模式的限制范围内设置解调信道的宽度。</p>
+<figure class="shot"><img src="../img/zh/demod.jpg" alt="正在运行 WFM 的解调标签页，频谱上显示信道带" width="1032" height="1376" loading="lazy"><figcaption>对一个 FM 电台进行 WFM 解调。</figcaption></figure>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="audio">
+<h2>音频和静噪</h2>
+<p>在<strong>音频与静噪</strong>中：<strong>音频增益</strong>（0 至 100&nbsp;%）和静音按钮用于调节音量。<strong>静噪</strong>会在信号低于您设置的阈值（&minus;140 至 0 dBFS）时切断声音；标志会显示静噪是打开还是关闭。iPad 自身的音量同样有效。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="presets">
+<h2>频率预设</h2>
+<p><strong>中心频率</strong>旁边的<strong>射频预设</strong>按钮会打开一个按业务、频段和信道分类的目录：FM Broadcast、AM Broadcast、Airband VHF、ADS-B、Marine VHF、AIS、PMR446、ISM、LoRa、Wi-Fi、GSM、LTE、5G NR、GNSS、Amateur Radio 和 NOAA APT。可按名称或频率搜索，然后选择一个信道：中心频率会自动设置；模式、扫宽和带宽保持不变。</p>
+<p>在免费版中，目录列出 FM 频段，并有一行提示其他频段需要 Pro。IQ 文件回放期间不能使用预设，且目录不可编辑。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="recording">
+<h2>录制 IQ 信号</h2>
+<p>接收时，轻点工具栏中的<strong>录制</strong>。一个标签会显示时长和已写入的大小。轻点<strong>停止录制</strong>即可停止：文件会被正确关闭，其描述信息也会保存。停止接收同样会正确停止录制。</p>
+<ul>
+  <li>每个录制由一对文件组成：一个 <code>.iq</code> 文件（原始 IQ 样本，8 位有符号，I 和 Q 交错排列）和一个包含其详细信息（频率、采样率、日期、接收机）的 <code>.json</code> 文件。</li>
+  <li>录制文件保存在应用在 iPad 上的存储空间中；<strong>数据流</strong>标签页中的<strong>选择录制文件夹</strong>可让您选择其他文件夹。</li>
+  <li>IQ 录制占用大量空间：每个样本 2 字节，因此在 20 MS/s 时约为每秒 40 MB。可用空间不足时，应用会拒绝开始录制；如果空间耗尽、接收机被移除或应用转入后台，录制会自动停止。</li>
+  <li>回放期间不能录制；在免费版中，录制仅限 FM 频段。</li>
+</ul>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="replay">
+<h2>加载和回放录制文件</h2>
+<p>选择 <strong>IQ 文件回放</strong>作为信号源，然后轻点<strong>加载</strong>，选择某个录制的 <code>.iq</code> 或 <code>.json</code> 文件（另一个文件会按名称自动找到）。<strong>数据流</strong>标签页 &rsaquo; <strong>录制与回放</strong>列表中的录制文件也有<strong>加载</strong>按钮。</p>
+<ul>
+  <li><strong>播放</strong>开始回放；<strong>暂停</strong>和<strong>继续</strong>用于中断和继续回放。</li>
+  <li><strong>停止</strong>结束回放并回到开头；<strong>重新启动</strong>从头开始回放。</li>
+  <li><strong>&lt;&lt; 10s</strong> 和 <strong>&gt;&gt; 10s</strong> 后退或前进十秒；频谱上的滑块可移动到任意位置。</li>
+</ul>
+<p>回放期间，频率和采样率取自录制文件，接收机控制项会被隐藏。解调、测量和指纹的工作方式与实时接收相同。在免费版中，中心频率位于 FM 频段之外的录制文件会提示升级到 Pro。</p>
+<figure class="shot"><img src="../img/zh/replay_panel.jpg" alt="回放期间的回放控制和数据流标签页" width="1032" height="1376" loading="lazy"><figcaption>回放控制和数据流状态。</figcaption></figure>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="analysis">
+<h2>分析信号</h2>
+<p>如需快速读数，请打开<strong>信息</strong>：峰值频率和电平、噪声基底、占用带宽和信道功率会持续更新。将标记放在您感兴趣的部分，即可读取其精确的频率和电平。</p>
+<p><strong>指纹</strong>标签页 &rsaquo; <strong>分析</strong>可以进一步分析：它会观察信号一段时间，并测量占用带宽、3 dB 和 6 dB 带宽、相对信噪比、占空比和突发等参数。应用不会自动识别调制方式。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="fingerprint-create">
+<h2>创建指纹</h2>
+<p>射频指纹是基于多次采集生成的信号描述，可与之后接收到的信号进行比较。</p>
+<ol>
+  <li>调谐到该信号（实时或回放中），打开<strong>指纹</strong> &rsaquo; <strong>新建特征</strong>。</li>
+  <li><strong>描述</strong>：为其命名并选择类别；打开<strong>频率区域</strong>可将其限制在频谱的一部分。</li>
+  <li><strong>采集</strong>：轻点<strong>开始</strong>，并在应用多次观察信号期间保持频率不变。</li>
+  <li><strong>验证</strong>：检查质量评分和被接受的采集次数；如果质量太低，请轻点<strong>重新启动</strong>。</li>
+  <li><strong>保存指纹</strong>：指纹会存入您的库中。</li>
+</ol>
+<figure class="shot"><img src="../img/zh/signature.jpg" alt="新指纹的验证步骤及其质量评分" width="1032" height="1376" loading="lazy"><figcaption>一个可以保存的新指纹。</figcaption></figure>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="library">
+<h2>指纹库</h2>
+<p><strong>指纹</strong> &rsaquo; <strong>库</strong>列出您的指纹。可按名称、类别或描述搜索，按类别筛选，并打开某个指纹查看其详细信息（频率、宽度、采集次数、质量）。<strong>编辑</strong>和<strong>删除</strong>用于管理指纹；<strong>导出</strong>将指纹保存为 <code>.rffp</code> 文件，<strong>导入</strong>将指纹添加到库中。</p>
+<figure class="shot"><img src="../img/zh/library.jpg" alt="包含一个已保存指纹及其详细信息的指纹库" width="1032" height="1376" loading="lazy"><figcaption>指纹库和某个指纹的详细信息。</figcaption></figure>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="interference">
+<h2>排查干扰</h2>
+<p>您的库可以保存您已知的信号，包括干扰源。如需了解接收到的信号是否与其中之一相符，请打开<strong>指纹</strong> &rsaquo; <strong>分析</strong>并轻点<strong>开始分析</strong>。应用会观察信号、生成其指纹并与库进行比较。结果会给出最接近的匹配项及其相似度；如果没有足够接近的匹配项，则显示<strong>未知干扰源</strong>；<strong>为何得到这个结果？</strong>会对结果进行解释。</p>
+<p>该比较功能为<strong>实验性功能，未经现场校准</strong>：请将其作为线索，并通过频谱、瀑布图和您自己的测量加以确认。</p>
+<figure class="shot"><img src="../img/zh/identify.jpg" alt="将接收信号与库进行比较的分析结果" width="1032" height="1376" loading="lazy"><figcaption>与库比较后的分析结果。</figcaption></figure>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="free-pro">
+<h2>免费版与 Pro</h2>
+<ul>
+  <li><strong>免费版</strong>：在 FM 广播频段 87.5&ndash;108 MHz 内可使用所有功能（频谱、瀑布图、解调、测量、录制、回放、指纹）。</li>
+  <li><strong>Pro</strong>：在您的 HackRF One 支持的所有频率上使用相同的功能。</li>
+</ul>
+<p>当某项操作需要 Pro 时（频段之外的频率、扫宽、预设或录制文件），会弹出一个页面说明情况并提供 Pro；<strong>继续使用 FM</strong>会将其关闭。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="buy-pro">
+<h2>购买 Pro</h2>
+<p>在该页面中，或在<strong>设置</strong> &rsaquo; <strong>Spectrum Analyzer Diag Pro</strong> 中轻点<strong>解锁 Pro</strong>。显示的价格为您所在国家或地区 App Store 的价格。购买通过 Apple 一次性完成，不是订阅；Apple 确认后 Pro 立即生效。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="restore">
+<h2>恢复购买</h2>
+<p>在登录同一 Apple 账户的另一台 iPad 上，或重新安装应用后，在购买页面中或在<strong>设置</strong> &rsaquo; <strong>Spectrum Analyzer Diag Pro</strong> 中轻点<strong>恢复购买</strong>。退款由 Apple 通过 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> 处理。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="privacy">
+<h2>隐私</h2>
+<p>Spectrum Analyzer Diag 不收集任何个人数据：没有账户、没有广告、没有分析统计、不进行跟踪。信号在 iPad 上处理；录制文件、指纹和设置都保留在 iPad 上。除购买时使用 Apple 的 App Store 外，应用自身不建立任何网络连接。详细信息请参阅<a href="privacy.html">隐私政策</a>。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="safety">
+<h2>仅接收与安全</h2>
+<ul>
+  <li>Spectrum Analyzer Diag <strong>仅接收</strong>：从不发射任何信号。</li>
+  <li>它从不对 HackRF One 执行发射（TX）、固件更新、刷写或 CPLD 操作：这些功能被有意排除在外。</li>
+  <li><strong>Bias Tee</strong> 会在天线接口上施加直流电压：仅在设备专为此设计时才打开。</li>
+  <li>无线电接收受您所在国家或地区法律的约束：某些传输内容可能不得收听、录制或披露。</li>
+</ul>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="troubleshooting">
+<h2>故障排除</h2>
+<h3 id="tr-driver">未检测到驱动</h3>
+<p>即使已连接接收机，状态仍显示<strong>未检测到 HackRF</strong>：请打开 iPad 的设置 &rsaquo; Spectrum Analyzer Diag &rsaquo; 驱动程序，检查驱动是否已打开。如果应用未出现在设置中，请先打开应用一次，然后再查看。接着拔下并重新插入 HackRF One，然后轻点<strong>刷新设备</strong>。</p>
+<h3 id="tr-hackrf">未检测到 HackRF One</h3>
+<ul>
+  <li>检查线缆是否能传输数据（有些线缆只能充电），以及两端是否连接牢固。</li>
+  <li>尝试不使用集线器，或更换线缆或转接器。</li>
+  <li>检查连接后 HackRF One 的 LED 是否亮起。</li>
+  <li>拔下设备，等待几秒钟，重新插入，然后轻点<strong>刷新设备</strong>。</li>
+</ul>
+<h3 id="tr-spectrum">没有频谱</h3>
+<ul>
+  <li>检查状态是否显示 <strong>HackRF 已就绪</strong>，然后轻点<strong>开始</strong>。</li>
+  <li>频谱几乎是平的：依次提高 LNA 和 VGA，检查天线，或尝试电台信号较强的 FM 频段。</li>
+  <li>频谱难以辨认：轻点图形工具中的<strong>自动</strong>，或轻点<strong>重置</strong>。</li>
+  <li>可能打开了<strong>冻结</strong>：再次轻点即可关闭。</li>
+</ul>
+<h3 id="tr-audio">没有声音</h3>
+<ul>
+  <li>检查是否已在<strong>解调</strong>中选择了模式，以及是否已轻点该标签页中的<strong>开始</strong>。</li>
+  <li>检查<strong>音频增益</strong>、静音按钮和 iPad 音量。</li>
+  <li>关闭<strong>静噪</strong>，或降低其阈值。</li>
+  <li>检查解调信道（频谱上的带状区域）是否位于信号上，以及模式是否适合该信号（FM 电台使用 WFM）。</li>
+</ul>
+<h3 id="tr-usb">USB 断开连接</h3>
+<p>如果线缆被拔出，状态会显示 <strong>HackRF 已移除，请重新连接</strong>，接收会停止，正在进行的录制会被正确关闭。重新插入接收机，等待显示 <strong>HackRF 已就绪</strong>，然后再次轻点<strong>开始</strong>。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="faq">
+<h2>常见问题</h2>
+<h3>没有 HackRF One 也能使用吗？</h3>
+<p>可以，用于 IQ 文件回放：选择 <strong>IQ 文件回放</strong>并加载一个录制文件。实时接收需要 HackRF One。</p>
+<h3>可以使用 RTL-SDR 接收机吗？</h3>
+<p>不可以。iPadOS 版 1.0.0 仅支持 HackRF One。</p>
+<h3>应用可以发射信号吗？</h3>
+<p>不可以。它仅接收，也从不写入接收机的固件。</p>
+<h3>Pro 是订阅吗？</h3>
+<p>不是。它是一次性购买，可以在登录同一 Apple 账户的 iPad 上恢复。</p>
+<h3>需要账户或互联网连接吗？</h3>
+<p>无需账户。只有在通过 App Store 购买或恢复 Pro 时才需要互联网。</p>
+<h3>我的录制文件在哪里？</h3>
+<p>在应用在 iPad 上的存储空间中，或在您通过<strong>选择录制文件夹</strong>选择的文件夹中；<strong>数据流</strong>标签页会列出这些文件。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="limitations">
+<h2>1.0.0 版的已知限制</h2>
+<ul>
+  <li>iPadOS 上不支持 RTL-SDR 接收机。</li>
+  <li>使用 HackRF One 时没有自动增益控制（AGC）。</li>
+  <li>没有 CW 模式；不能自动识别调制方式。</li>
+  <li>频率预设目录不可编辑，也不能保存您自己的预设。</li>
+  <li>回放不能循环。</li>
+  <li>保存在应用自身存储空间中的录制文件不会显示在“文件”App 中。</li>
+  <li>日志可以从控制台复制，但不能保存为文件。</li>
+  <li>少数标签在所有语言中均保持英文（瀑布图调色板名称、&lt;&lt; 10s / &gt;&gt; 10s），标题栏下方的技术详情行为法文。</li>
+  <li>指纹比较功能为实验性功能，未经现场校准。</li>
+</ul>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<section id="contact">
+<h2>联系支持</h2>
+<p>请发送邮件至 <a href="mailto:mboti.dev@gmail.com">mboti.dev@gmail.com</a>。请注明您的 iPad 机型和 iPadOS 版本、应用版本、HackRF One 的连接方式以及您看到的情况。<a href="support.html">支持</a>页面列出了有助于诊断的信息。</p>
+<p class="top"><a href="#top">返回顶部</a></p>
+</section>
+
+<p class="note trademark">HackRF 是 Great Scott Gadgets 的商标。Spectrum Analyzer Diag 与 Great Scott Gadgets 无任何关联，也未获得其认可。</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Spectrum Analyzer Diag"><ul><li><a href="./">首页</a></li><li><a href="guide.html" aria-current="page">用户指南</a></li><li><a href="support.html">支持</a></li><li><a href="privacy.html">隐私政策</a></li></ul></nav>
+    <p>&copy; 2026 Belksiri。保留所有权利。</p>
+  </div>
+</footer>
+
+</body>
+</html>

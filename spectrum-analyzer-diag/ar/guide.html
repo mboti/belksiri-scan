@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل المستخدم — Spectrum Analyzer Diag</title>
+<meta name="description" content="دليل المستخدم الكامل لتطبيق Spectrum Analyzer Diag على iPad: إعداد HackRF One والطيف والشلال وفك التشكيل وتسجيل IQ وإعادة تشغيله والبصمات الراديوية وPro وحل المشكلات.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Spectrum Analyzer Diag">
+<meta property="og:title" content="دليل المستخدم — Spectrum Analyzer Diag">
+<meta property="og:description" content="دليل المستخدم الكامل لتطبيق Spectrum Analyzer Diag على iPad: إعداد HackRF One والطيف والشلال وفك التشكيل وتسجيل IQ وإعادة تشغيله والبصمات الراديوية وPro وحل المشكلات.">
+<meta property="og:url" content="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ar/guide.html">
+<meta property="og:image" content="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/icon.png">
+<link rel="canonical" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ar/guide.html">
+<link rel="alternate" hreflang="en" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/guide.html">
+<link rel="alternate" hreflang="fr" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/fr/guide.html">
+<link rel="alternate" hreflang="de" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/de/guide.html">
+<link rel="alternate" hreflang="es" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/es/guide.html">
+<link rel="alternate" hreflang="it" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/it/guide.html">
+<link rel="alternate" hreflang="pt-PT" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/pt/guide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/pt-br/guide.html">
+<link rel="alternate" hreflang="ru" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ru/guide.html">
+<link rel="alternate" hreflang="ar" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ar/guide.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/zh/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/guide.html">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../spectrum.css">
+<link rel="icon" type="image/png" sizes="256x256" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+</head>
+<body>
+
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="../icon.png" alt="" width="26" height="26">
+      <span>Spectrum Analyzer <span class="accent">Diag</span></span>
+    </a>
+    <nav aria-label="Spectrum Analyzer Diag"><ul><li><a href="./">الرئيسية</a></li><li><a href="guide.html" aria-current="page">دليل المستخدم</a></li><li><a href="support.html">الدعم</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></nav>
+    <details class="lang">
+      <summary aria-label="اللغة">العربية</summary>
+      <nav aria-label="اللغة"><ul><li><a href="../guide.html" hreflang="en" lang="en">English</a></li><li><a href="../fr/guide.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../de/guide.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/guide.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/guide.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/guide.html" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="../pt-br/guide.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../ru/guide.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../ar/guide.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></li><li><a href="../zh/guide.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li></ul></nav>
+    </details>
+  </div>
+</header>
+
+<main id="main" class="wrap wide">
+<h1 id="top">دليل المستخدم</h1>
+<p class="lead">يغطي هذا الدليل الإصدار <bdi>1.0.0</bdi> من <bdi>Spectrum Analyzer Diag</bdi> لجهاز <bdi>iPad</bdi> مع <bdi>HackRF One</bdi>. التسميات المكتوبة <strong>بخط عريض</strong> هي تسميات التطبيق باللغة العربية؛ ويمكن أيضًا عرض التطبيق بلغات أخرى (تبويب الإعدادات &rsaquo; اللغة).</p>
+<p class="note">التُقطت لقطات الشاشة في محاكي <bdi>iPad</bdi> أثناء إعادة تشغيل تسجيل <bdi>IQ</bdi>: لا يدعم المحاكي <bdi>USB</bdi>، لذا لا يظهر فيها أي جهاز استقبال موصول.</p>
+<nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">المحتويات</h2><ol><li><a href="#quick-start">البدء السريع</a></li><li><a href="#overview">ما هو Spectrum Analyzer Diag</a></li><li><a href="#hardware">ما تحتاج إليه</a></li><li><a href="#hackrf-one">التوافق مع HackRF One</a></li><li><a href="#install">تثبيت التطبيق</a></li><li><a href="#driver">تفعيل برنامج التشغيل في إعدادات iPad</a></li><li><a href="#connect">توصيل HackRF One واكتشافه</a></li><li><a href="#reception">بدء الاستقبال وإيقافه</a></li><li><a href="#frequency">اختيار التردد المركزي</a></li><li><a href="#sample-rate">اختيار معدل العينات</a></li><li><a href="#span">ضبط مدى التردد والتكبير</a></li><li><a href="#gain">الكسب والمُضخِّم</a></li><li><a href="#spectrum">قراءة الطيف</a></li><li><a href="#waterfall">قراءة الشلال</a></li><li><a href="#markers">استخدام العلامات</a></li><li><a href="#peaks">البحث عن الذُّرى</a></li><li><a href="#demodulation">فك التشكيل: AM وFM وNFM وWFM وUSB وLSB</a></li><li><a href="#audio">الصوت وكاتم الضوضاء</a></li><li><a href="#presets">الترددات المُعدّة مسبقًا</a></li><li><a href="#recording">تسجيل إشارات IQ</a></li><li><a href="#replay">تحميل تسجيل وإعادة تشغيله</a></li><li><a href="#analysis">تحليل إشارة</a></li><li><a href="#fingerprint-create">إنشاء بصمة</a></li><li><a href="#library">مكتبة البصمات</a></li><li><a href="#interference">التحقق من التشويش</a></li><li><a href="#free-pro">النسخة المجانية وPro</a></li><li><a href="#buy-pro">شراء Pro</a></li><li><a href="#restore">استعادة المشتريات</a></li><li><a href="#privacy">الخصوصية</a></li><li><a href="#safety">الاستقبال فقط والسلامة</a></li><li><a href="#troubleshooting">حل المشكلات</a></li><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#limitations">القيود المعروفة في الإصدار 1.0.0</a></li><li><a href="#contact">التواصل مع الدعم</a></li></ol></nav>
+
+<section id="quick-start">
+<h2>البدء السريع</h2>
+<ol>
+  <li>ثبّت <bdi>Spectrum Analyzer Diag</bdi> من <bdi>App Store</bdi> وافتحه مرة واحدة.</li>
+  <li>افتح <strong>الإعدادات</strong> &rsaquo; <strong><bdi>Spectrum Analyzer Diag</bdi></strong> &rsaquo; <strong>برامج التشغيل</strong> على <bdi>iPad</bdi> وفعّل برنامج التشغيل.</li>
+  <li>وصّل <bdi>HackRF One</bdi> بمنفذ <bdi>USB-C</bdi> في <bdi>iPad</bdi>.</li>
+  <li>في التطبيق، افتح قائمة المصدر في شريط العنوان واختر <strong><bdi>HackRF</bdi></strong>. انتظر ظهور <strong>HackRF جاهز</strong> تحت شريط العنوان.</li>
+  <li>اضغط <strong>تشغيل</strong>. يظهر الطيف والشلال متمركزَين على <bdi>100 MHz</bdi>.</li>
+  <li>اضغط على محطة في الطيف لضبط التردد عليها، واختر <strong><bdi>WFM</bdi></strong> في تبويب <strong>فك التشكيل</strong>، ثم اضغط <strong>تشغيل</strong> فيه للاستماع.</li>
+</ol>
+<p>ليس لديك عتاد بعد؟ اختر <strong>إعادة تشغيل ملف IQ</strong> مصدرًا وحمّل تسجيلًا: كل شيء يعمل بالطريقة نفسها باستثناء الاستقبال المباشر.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="overview">
+<h2>ما هو Spectrum Analyzer Diag</h2>
+<p>يحوّل <bdi>Spectrum Analyzer Diag</bdi> جهاز <bdi>iPad</bdi> إلى محلّل طيف راديوي. يستقبل <bdi>HackRF One</bdi> الإشارات الراديوية، ويعرضها التطبيق في صورة <strong>طيف</strong> (المستوى مقابل التردد) و<strong>شلال</strong> (الطيف عبر الزمن)، ويفك تشكيلها لتستمع إليها، ويقيسها، ويسجلها في ملفات <bdi>IQ</bdi>، ويبني منها بصمات راديوية يمكنك مقارنتها لاحقًا.</p>
+<p>تتضمن الشاشة شريط عنوان (المصدر، <strong>تحديث الأجهزة</strong>، الحالة)، وشريط أدوات فوق الرسوم البيانية، والطيف فوق الشلال، وتبويبات التحكم على الجانب: <strong>الراديو</strong> و<strong><bdi>DSP</bdi></strong> و<strong>فك التشكيل</strong> و<strong>التدفق</strong> و<strong>البصمة</strong> و<strong>الحالة</strong> و<strong>الشريط</strong> و<strong>الإعدادات</strong>. وعلى الشاشة الضيقة، تُفتح التبويبات من مقبض في الأسفل.</p>
+<figure class="shot"><img src="../img/ar/hero.jpg" alt="الشاشة الرئيسية: التبويبات على الجانب، وشريط الأدوات، والطيف والشلال" width="1032" height="1376" loading="lazy"><figcaption>الشاشة الرئيسية أثناء إعادة تشغيل تسجيل <bdi>FM</bdi>.</figcaption></figure>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="hardware">
+<h2>ما تحتاج إليه</h2>
+<ul>
+  <li><strong><bdi>iPad</bdi></strong>: جهاز <bdi>iPad</bdi> بشريحة من سلسلة <bdi>M</bdi> (<bdi>M1</bdi> أو أحدث)، يعمل بنظام <bdi>iPadOS 16</bdi> أو أحدث. تقبل هذه الأجهزة برامج تشغيل <bdi>USB</bdi> (<bdi>DriverKit</bdi>)، وهي ضرورية للاستقبال. أما على أجهزة <bdi>iPad</bdi> الأخرى، فيظل التطبيق قادرًا على إعادة تشغيل ملفات <bdi>IQ</bdi>.</li>
+  <li><strong>جهاز الاستقبال</strong>: <bdi>HackRF One</bdi>. يدعم هذا الإصدار <bdi>HackRF One</bdi> فقط؛ أما أجهزة الاستقبال <bdi>RTL-SDR</bdi> فغير مدعومة على <bdi>iPadOS</bdi> في الإصدار <bdi>1.0.0</bdi>.</li>
+  <li><strong>الكابل أو المحوّل</strong>: يحتوي <bdi>HackRF One</bdi> على منفذ <bdi>micro-USB</bdi>. استخدم كابل <bdi>USB-C</bdi> إلى <bdi>micro-USB</bdi>، أو محوّل <bdi>USB-C</bdi> مع كابل مناسب. ويُفضَّل كابل بيانات قصير وجيد الجودة؛ ويعمل الموزّع إذا كان ينقل البيانات ويوفر طاقة كافية.</li>
+  <li><strong>الهوائي</strong>: هوائي ملائم للنطاق الذي تريد استقباله، موصول بموصل الهوائي في <bdi>HackRF One</bdi>.</li>
+</ul>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="hackrf-one">
+<h2>التوافق مع HackRF One</h2>
+<p>يتواصل التطبيق مع <bdi>HackRF One</bdi> عبر برنامج تشغيل <bdi>USB</bdi> خاص به ومضمَّن فيه. ويستخدم جهاز الاستقبال كما هو: لا يُرسل أي إشارة أبدًا، ولا يكتب أبدًا في برنامجه الثابت ولا في <bdi>CPLD</bdi> الخاص به. يمكن ضبط الترددات من <bdi>1 MHz</bdi> إلى <bdi>6 GHz</bdi> (في Pro؛ أما النسخة المجانية فمقتصرة على نطاق <bdi>FM</bdi>).</p>
+<p>معدلات العينات المتاحة لجهاز <bdi>HackRF One</bdi> هي <bdi>2</bdi> و<bdi>4</bdi> و<bdi>5</bdi> و<bdi>8</bdi> و<bdi>10</bdi> و<bdi>12.5</bdi> و<bdi>16</bdi> و<bdi>20 MS/s</bdi>.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="install">
+<h2>تثبيت التطبيق</h2>
+<p>ثبّت <bdi>Spectrum Analyzer Diag</bdi> من <bdi>App Store</bdi>، ثم افتحه مرة واحدة: لا يُدرج <bdi>iPadOS</bdi> برنامج تشغيل أي تطبيق في الإعدادات إلا بعد فتح التطبيق. لا حاجة إلى أي حساب، ولا يلزم أي تطبيق آخر.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="driver">
+<h2>تفعيل برنامج التشغيل في إعدادات iPad</h2>
+<ol>
+  <li>افتح تطبيق <strong>الإعدادات</strong> على <bdi>iPad</bdi>.</li>
+  <li>مرّر حتى <strong><bdi>Spectrum Analyzer Diag</bdi></strong> في قائمة التطبيقات.</li>
+  <li>افتح <strong>برامج التشغيل</strong> وفعّل برنامج التشغيل.</li>
+</ol>
+<p>تقوم بذلك مرة واحدة فقط. وعندما لا يُعثر على أي <bdi>HackRF</bdi>، يعرض التطبيق <strong>فتح الإعدادات</strong>، الذي يفتح صفحته الخاصة في إعدادات <bdi>iPad</bdi>: إذ لا يسمح <bdi>iPadOS</bdi> لأي تطبيق بفتح مفتاح برنامج التشغيل مباشرةً.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="connect">
+<h2>توصيل HackRF One واكتشافه</h2>
+<ol>
+  <li>وصّل <bdi>HackRF One</bdi> بمنفذ <bdi>USB-C</bdi> في <bdi>iPad</bdi>.</li>
+  <li>اختر <strong><bdi>HackRF</bdi></strong> في قائمة المصدر في شريط العنوان. يبحث التطبيق عن جهاز الاستقبال ويتصل به تلقائيًا.</li>
+  <li>للبحث مجددًا بعد التوصيل، اضغط <strong>تحديث الأجهزة</strong> في شريط العنوان.</li>
+</ol>
+<p>يُطلعك السطر الموجود تحت شريط العنوان على الوضع الحالي:</p>
+<ul>
+  <li><strong>جارٍ التحقق من برنامج تشغيل HackRF…</strong> ثم <strong>تم اكتشاف HackRF</strong> و<strong>جارٍ الاتصال بـ HackRF…</strong> و<strong>HackRF جاهز</strong>: يمكنك البدء.</li>
+  <li><strong>لم يُكتشف أي HackRF</strong>: جهاز الاستقبال غير موصول، أو برنامج التشغيل غير مفعّل (راجع <a href="#tr-driver">لم يُكتشف برنامج التشغيل</a>).</li>
+  <li><strong>أُزيل HackRF — أعد توصيله</strong>: فُصل الكابل.</li>
+  <li><strong>HackRF غير مدعوم على هذا الجهاز</strong>: لا يستطيع جهاز <bdi>iPad</bdi> هذا استخدام برامج تشغيل <bdi>USB</bdi>.</li>
+</ul>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="reception">
+<h2>بدء الاستقبال وإيقافه</h2>
+<p>عندما تعرض الحالة <strong>HackRF جاهز</strong>، اضغط <strong>تشغيل</strong> في شريط الأدوات. يتحول الزر إلى <strong>إيقاف</strong>؛ اضغطه لإيقاف الاستقبال. وإذا كان تسجيل <bdi>IQ</bdi> جاريًا، فإن <strong>إيقاف</strong> يُنهي التسجيل أولًا على نحو سليم، ثم الاستقبال.</p>
+<p>يضم شريط الأدوات مجموعتين من الأدوات: يبدّل المحدِّد الموجود في طرفه بين <strong>أدوات الالتقاط / إعادة التشغيل</strong> (التشغيل والتسجيل وعناصر التحكم في إعادة التشغيل) و<strong>الأدوات الرسومية</strong> (القياسات والتدرّج والذُّرى والعلامات).</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="frequency">
+<h2>اختيار التردد المركزي</h2>
+<p>في تبويب <strong>الراديو</strong>، يُحرَّر <strong>التردد المركزي</strong> رقمًا رقمًا:</p>
+<ul>
+  <li>اضغط على رقم واكتب القيمة الجديدة بلوحة المفاتيح، ثم أكّد؛</li>
+  <li>اسحب رقمًا إلى الأعلى أو الأسفل لتغييره بمقدار قيمة خانته؛</li>
+  <li>اختر <bdi>kHz</bdi> أو <bdi>MHz</bdi> أو <bdi>GHz</bdi> بجانبه لتغيير وحدة العرض.</li>
+</ul>
+<p>يمكنك أيضًا <strong>الضغط على الطيف أو الشلال</strong>: ينتقل المركز إلى التردد الذي ضغطت عليه ويبقى التكبير على حاله. وإذا كانت علامة واحدة فقط مفعّلة، فإن الضغط ينقل العلامة بدلًا من ذلك.</p>
+<p>في النسخة المجانية، يبقى التردد المركزي ضمن <bdi>87.5&ndash;108 MHz</bdi>؛ وأي تردد خارج هذا النطاق يعرض عليك Pro.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="sample-rate">
+<h2>اختيار معدل العينات</h2>
+<p>يكون <strong>معدل العينات</strong> على <strong>تلقائي</strong> افتراضيًا: يختار التطبيق أصغر معدل يغطي مدى التردد المعروض، و<bdi>8 MS/s</bdi> على الأقل مع <bdi>HackRF One</bdi>. أوقف <strong>تلقائي</strong> لتختار بنفسك <bdi>2</bdi> أو <bdi>4</bdi> أو <bdi>5</bdi> أو <bdi>8</bdi> أو <bdi>10</bdi> أو <bdi>12.5</bdi> أو <bdi>16</bdi> أو <bdi>20 MS/s</bdi>. ونحو <bdi>90&nbsp;%</bdi> من معدل العينات عرض نطاق قابل للاستخدام.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="span">
+<h2>ضبط مدى التردد والتكبير</h2>
+<p><strong>مدى التردد</strong> هو عرض الطيف المعروض (<bdi>2 MHz</bdi> افتراضيًا)؛ ويُعرض بجانبه ترددا البداية والنهاية. لا يمكن أن يتجاوز مدى التردد معدل العينات (<bdi>20 MHz</bdi> في الوضع التلقائي)؛ وإذا لزم تقليصه، تُعلمك رسالة بذلك.</p>
+<p>على الرسم البياني: <strong>اقرص</strong> للتكبير، و<strong>اسحب</strong> للتنقل على امتداد الترددات، و<strong>انقر نقرًا مزدوجًا</strong> لرؤية المدى الكامل مجددًا. وفي <strong>الأدوات الرسومية</strong>، يعيد <strong>التكبير</strong> أيضًا إلى المدى الكامل.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="gain">
+<h2>الكسب والمُضخِّم</h2>
+<p>بالنسبة إلى <bdi>HackRF One</bdi>، يوفر تبويب <strong>الراديو</strong>:</p>
+<ul>
+  <li><strong><bdi>LNA</bdi></strong>: من <bdi>0</bdi> إلى <bdi>40 dB</bdi> بخطوات قدرها <bdi>8 dB</bdi> (<bdi>16 dB</bdi> افتراضيًا)؛</li>
+  <li><strong><bdi>VGA</bdi></strong>: من <bdi>0</bdi> إلى <bdi>62 dB</bdi> بخطوات قدرها <bdi>2 dB</bdi> (<bdi>16 dB</bdi> افتراضيًا)؛</li>
+  <li><strong>مُضخِّم</strong>: مُضخِّم الترددات الراديوية المدمج في <bdi>HackRF One</bdi>، وهو متوقف افتراضيًا؛</li>
+  <li><strong><bdi>Bias Tee</bdi></strong>: يرسل تيارًا مستمرًا إلى موصل الهوائي، وهو متوقف افتراضيًا. لا تفعّله إلا لهوائي نشط أو <bdi>LNA</bdi> خارجي يحتاج إليه.</li>
+</ul>
+<p>لا يتوفر التحكم التلقائي في الكسب (<bdi>AGC</bdi>) مع <bdi>HackRF One</bdi>: اضبط قيم الكسب يدويًا. ابدأ بقيم منخفضة وارفع <bdi>LNA</bdi> ثم <bdi>VGA</bdi> حتى تبرز الإشارات بوضوح فوق الضوضاء دون أن يرتفع الطيف كله، فذلك علامة على التشبّع.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="spectrum">
+<h2>قراءة الطيف</h2>
+<p>يعرض الطيف المستوى المستقبَل (بوحدة <bdi>dB</bdi>، رأسيًا) مقابل التردد (أفقيًا). المحطة تظهر في صورة ذروة؛ والقاع المستوي هو أرضية الضوضاء.</p>
+<ul>
+  <li><strong>معلومات</strong> (الأدوات الرسومية) تعرض <strong>تردد الذروة</strong> و<strong>مستوى الذروة</strong> و<strong>أرضية الضوضاء</strong> و<strong>النطاق المشغول</strong> و<strong>قدرة القناة</strong>.</li>
+  <li><strong>التدرّج</strong>: <strong>تلقائي</strong> يلائم المقياس الرأسي مع الإشارة، و<strong>المدى</strong> يضبطه بين <bdi>0</bdi> و<bdi>&minus;120 dB</bdi>، و<strong>إعادة الضبط</strong> تستعيد القيم الافتراضية.</li>
+  <li><strong>تجميد</strong> يُبقي المنحنى الحالي على الشاشة للمقارنة؛ و<strong>مسح</strong> يزيله.</li>
+  <li>في تبويب <strong><bdi>DSP</bdi></strong>: حجم <bdi>FFT</bdi> (من <bdi>512</bdi> إلى <bdi>16384</bdi>)، والنافذة (<bdi>Hann</bdi> افتراضيًا)، والتوسيط (متوقف أو أُسّي)، ومعدل الإطارات.</li>
+</ul>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="waterfall">
+<h2>قراءة الشلال</h2>
+<p>يعرض الشلال الطيف عبر الزمن: يظهر كل سطر جديد في الأعلى، ويدل اللون على المستوى، من الداكن (الضوضاء) إلى الساطع (إشارة قوية). المحطة المستمرة ترسم شريطًا رأسيًا؛ والإرسال القصير يترك أثرًا قصيرًا.</p>
+<p>في تبويب <strong><bdi>DSP</bdi></strong> يمكنك تغيير لوحة الألوان (<bdi>Deep Spectrum</bdi> و<bdi>Jet</bdi> و<bdi>Turbo</bdi> و<bdi>Grayscale</bdi>)، والسرعة (من <bdi>5</bdi> إلى <bdi>60</bdi> سطرًا في الثانية)، وعدد الأسطر المحفوظة. ويُفرغه <strong>مسح الشلال</strong>. اسحب الشريط الفاصل بين الطيف والشلال لتوزيع المساحة بينهما على نحو مختلف.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="markers">
+<h2>استخدام العلامات</h2>
+<p>في الأدوات الرسومية، يفعّل <strong><bdi>M1</bdi></strong> و<strong><bdi>M2</bdi></strong> علامتين أو يوقفانهما. تعرض العلامة التردد والمستوى عند موضعها، مع متوسط متحرك؛ اسحبها لتحريكها. وعندما تكون العلامتان مفعّلتين، يُعرض الفرق بينهما في التردد (<bdi>&Delta;f</bdi>) وفي المستوى.</p>
+<figure class="shot"><img src="../img/ar/analysis.jpg" alt="علامتان على محطة FM مع تثبيت الذروة" width="1032" height="1376" loading="lazy"><figcaption>العلامتان <bdi>M1</bdi> و<bdi>M2</bdi>، وتثبيت الذروة، والقياسات.</figcaption></figure>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="peaks">
+<h2>البحث عن الذُّرى</h2>
+<p><strong>بحث</strong> ينقل <bdi>M1</bdi> إلى أقوى ذروة فوق العتبة. و<strong>العتبة</strong> تضبط هذه العتبة (من <bdi>&minus;140</bdi> إلى <bdi>0 dB</bdi>). و<strong>تثبيت</strong> يرسم أعلى مستوى بلغه كل تردد، وهو مفيد لالتقاط الإشارات القصيرة؛ و<strong>إعادة ضبط التثبيت</strong> يبدؤه من جديد. أما <strong>إعادة الضبط</strong> فتزيل كل العلامات.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="demodulation">
+<h2>فك التشكيل: AM وFM وNFM وWFM وUSB وLSB</h2>
+<p>في تبويب <strong>فك التشكيل</strong>، اختر <strong>الوضع</strong>، ثم اضغط <strong>تشغيل</strong> في هذا التبويب (يجب أن يكون الاستقبال أو إعادة التشغيل جاريًا مسبقًا). تظهر القناة المفكوك تشكيلها في صورة نطاق على الطيف، متمركز على التردد المركزي.</p>
+<ul>
+  <li><strong><bdi>WFM</bdi></strong>: البث الإذاعي <bdi>FM</bdi> (<bdi>180 kHz</bdi> افتراضيًا)، مع <strong>إلغاء التشديد</strong> بقيمة أوروبا <bdi>50&nbsp;&micro;s</bdi> أو أمريكا الشمالية <bdi>75&nbsp;&micro;s</bdi>.</li>
+  <li><strong><bdi>FM</bdi></strong> و<strong><bdi>NFM</bdi></strong>: تشكيل <bdi>FM</bdi> ضيق النطاق، مثل أجهزة الاتصال اللاسلكي ثنائية الاتجاه.</li>
+  <li><strong><bdi>AM</bdi></strong>: نطاق الطيران والبث الإذاعي <bdi>AM</bdi>.</li>
+  <li><strong><bdi>USB</bdi></strong> و<strong><bdi>LSB</bdi></strong>: النطاق الجانبي الأحادي، الذي يستخدمه هواة الراديو.</li>
+</ul>
+<p><strong>عرض نطاق القناة</strong> يضبط عرض القناة المفكوك تشكيلها ضمن حدود كل وضع.</p>
+<figure class="shot"><img src="../img/ar/demod.jpg" alt="تبويب فك التشكيل مع تشغيل WFM ونطاق القناة على الطيف" width="1032" height="1376" loading="lazy"><figcaption>فك تشكيل <bdi>WFM</bdi> لمحطة <bdi>FM</bdi>.</figcaption></figure>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="audio">
+<h2>الصوت وكاتم الضوضاء</h2>
+<p>في <strong>الصوت وكاتم الضوضاء</strong>: يضبط <strong>كسب الصوت</strong> (من <bdi>0</bdi> إلى <bdi>100&nbsp;%</bdi>) وزر كتم الصوت مستوى الصوت. ويقطع <strong>كاتم الضوضاء</strong> الصوت ما دامت الإشارة دون العتبة التي تحددها (من <bdi>&minus;140</bdi> إلى <bdi>0 dBFS</bdi>)؛ وتُظهر الشارة ما إذا كان مفتوحًا أو مغلقًا. ويُطبَّق مستوى صوت <bdi>iPad</bdi> نفسه أيضًا.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="presets">
+<h2>الترددات المُعدّة مسبقًا</h2>
+<p>يفتح زر <strong>الإعدادات المسبقة للترددات الراديوية</strong>، بجانب <strong>التردد المركزي</strong>، فهرسًا منظمًا حسب الخدمة والنطاق والقناة: <bdi>FM Broadcast</bdi> و<bdi>AM Broadcast</bdi> و<bdi>Airband VHF</bdi> و<bdi>ADS-B</bdi> و<bdi>Marine VHF</bdi> و<bdi>AIS</bdi> و<bdi>PMR446</bdi> و<bdi>ISM</bdi> و<bdi>LoRa</bdi> و<bdi>Wi-Fi</bdi> و<bdi>GSM</bdi> و<bdi>LTE</bdi> و<bdi>5G NR</bdi> و<bdi>GNSS</bdi> و<bdi>Amateur Radio</bdi> و<bdi>NOAA APT</bdi>. ابحث بالاسم أو بالتردد، ثم اختر قناة: يُضبط التردد المركزي تلقائيًا، ويبقى الوضع ومدى التردد وعرض النطاق على حالها.</p>
+<p>في النسخة المجانية، يعرض الفهرس نطاق <bdi>FM</bdi>، ويذكّرك سطر واحد بأن النطاقات الأخرى متاحة مع Pro. ولا تتوفر الإعدادات المسبقة أثناء إعادة تشغيل ملف <bdi>IQ</bdi>، ولا يمكن تعديل الفهرس.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="recording">
+<h2>تسجيل إشارات IQ</h2>
+<p>أثناء الاستقبال، اضغط <strong>تسجيل</strong> في شريط الأدوات. تعرض شارة المدة والحجم المكتوب. اضغط <strong>إيقاف التسجيل</strong> للتوقف: يُغلق الملف على نحو سليم ويُحفظ وصفه. كما أن إيقاف الاستقبال يوقف التسجيل على نحو سليم.</p>
+<ul>
+  <li>كل تسجيل زوج من الملفات: ملف <code>.iq</code> (عينات <bdi>IQ</bdi> خام، بإشارة وبطول <bdi>8</bdi> بتات، مع تشابك <bdi>I</bdi> و<bdi>Q</bdi>) وملف <code>.json</code> يتضمن تفاصيله (التردد ومعدل العينات والتاريخ وجهاز الاستقبال).</li>
+  <li>تُحفظ التسجيلات في مساحة تخزين التطبيق على <bdi>iPad</bdi>؛ ويتيح لك <strong>اختيار مجلد التسجيلات</strong> في تبويب <strong>التدفق</strong> اختيار مجلد آخر.</li>
+  <li>يشغل تسجيل <bdi>IQ</bdi> مساحة كبيرة: بايتان لكل عينة، أي نحو <bdi>40 MB</bdi> في الثانية عند <bdi>20 MS/s</bdi>. يرفض التطبيق البدء إذا لم تتوفر مساحة كافية، ويتوقف من تلقاء نفسه إذا نفدت المساحة، أو أُزيل جهاز الاستقبال، أو انتقل التطبيق إلى الخلفية.</li>
+  <li>التسجيل غير متاح أثناء إعادة التشغيل، وفي النسخة المجانية يقتصر على نطاق <bdi>FM</bdi>.</li>
+</ul>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="replay">
+<h2>تحميل تسجيل وإعادة تشغيله</h2>
+<p>اختر <strong>إعادة تشغيل ملف IQ</strong> مصدرًا، ثم اضغط <strong>تحميل</strong> واختر ملف <code>.iq</code> أو <code>.json</code> الخاص بالتسجيل (يُعثر على الملف الآخر من خلال اسمه). وللتسجيلات المدرجة في تبويب <strong>التدفق</strong> &rsaquo; <strong>التسجيل وإعادة التشغيل</strong> زر <strong>تحميل</strong> أيضًا.</p>
+<ul>
+  <li><strong>تشغيل</strong> يبدأ إعادة التشغيل؛ و<strong>إيقاف مؤقت</strong> و<strong>استئناف</strong> يوقفانها ويتابعانها.</li>
+  <li><strong>إيقاف</strong> يُنهيها ويعود إلى البداية؛ و<strong>إعادة التشغيل</strong> تعيدها من البداية.</li>
+  <li><strong><bdi>&lt;&lt; 10s</bdi></strong> و<strong><bdi>&gt;&gt; 10s</bdi></strong> يرجعان أو يتقدمان عشر ثوانٍ؛ ويتيح شريط التمرير على الطيف الانتقال إلى أي موضع.</li>
+</ul>
+<p>أثناء إعادة التشغيل، يُؤخذ التردد ومعدل العينات من التسجيل، وتُخفى عناصر التحكم في جهاز الاستقبال. ويعمل فك التشكيل والقياسات والبصمات كما في الاستقبال المباشر. وفي النسخة المجانية، يعرض عليك أي تسجيل متمركز خارج نطاق <bdi>FM</bdi> الترقية إلى Pro.</p>
+<figure class="shot"><img src="../img/ar/replay_panel.jpg" alt="عناصر التحكم في إعادة التشغيل وتبويب التدفق أثناء إعادة التشغيل" width="1032" height="1376" loading="lazy"><figcaption>عناصر التحكم في إعادة التشغيل وحالة التدفق.</figcaption></figure>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="analysis">
+<h2>تحليل إشارة</h2>
+<p>لقراءة سريعة، فعّل <strong>معلومات</strong>: تُحدَّث باستمرار قيم تردد الذروة ومستواها، وأرضية الضوضاء، وعرض النطاق المشغول، وقدرة القناة. ضع العلامات على الأجزاء التي تهمك لقراءة ترددها ومستواها بدقة.</p>
+<p>ويذهب <strong>البصمة</strong> &rsaquo; <strong>تحليل</strong> أبعد من ذلك: إذ يرصد الإشارة لبعض الوقت ويقيس، من بين أمور أخرى، عرض النطاق المشغول، وعرضَي النطاق عند <bdi>3 dB</bdi> و<bdi>6 dB</bdi>، ونسبة نسبية للإشارة إلى الضوضاء، ودورة التشغيل، والرشقات. ولا يتعرّف التطبيق على نوع التشكيل تلقائيًا.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="fingerprint-create">
+<h2>إنشاء بصمة</h2>
+<p>البصمة الراديوية وصف لإشارة، مبني من عدة التقاطات، يمكنك مقارنته بعمليات الاستقبال اللاحقة.</p>
+<ol>
+  <li>اضبط التردد على الإشارة (مباشرةً أو أثناء إعادة التشغيل) وافتح <strong>البصمة</strong> &rsaquo; <strong>توقيع جديد</strong>.</li>
+  <li><strong>وصف</strong>: أعطها اسمًا وفئة؛ وفعّل <strong>المنطقة الترددية</strong> لقصرها على جزء من الطيف.</li>
+  <li><strong>التقاط</strong>: اضغط <strong>تشغيل</strong> وحافظ على التردد نفسه بينما يرصد التطبيق الإشارة عبر عدة مرات.</li>
+  <li><strong>تحقق</strong>: راجع درجة الجودة وعدد الالتقاطات المقبولة؛ واضغط <strong>إعادة التشغيل</strong> إذا كانت الجودة منخفضة جدًا.</li>
+  <li><strong>حفظ البصمة</strong>: تُضاف إلى مكتبتك.</li>
+</ol>
+<figure class="shot"><img src="../img/ar/signature.jpg" alt="خطوة التحقق من بصمة جديدة مع درجة جودتها" width="1032" height="1376" loading="lazy"><figcaption>بصمة جديدة جاهزة للحفظ.</figcaption></figure>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="library">
+<h2>مكتبة البصمات</h2>
+<p>يعرض <strong>البصمة</strong> &rsaquo; <strong>المكتبة</strong> بصماتك. ابحث بالاسم أو الفئة أو الوصف، وصفِّ حسب الفئة، وافتح إحداها لرؤية تفاصيلها (التردد والعرض والالتقاطات والجودة). ويتيح <strong>تعديل</strong> و<strong>حذف</strong> إدارتها؛ ويحفظ <strong>تصدير</strong> البصمة في ملف <code>.rffp</code>، ويضيف <strong>استيراد</strong> بصمة إلى المكتبة.</p>
+<figure class="shot"><img src="../img/ar/library.jpg" alt="مكتبة البصمات مع بصمة محفوظة وتفاصيلها" width="1032" height="1376" loading="lazy"><figcaption>المكتبة وتفاصيل إحدى البصمات.</figcaption></figure>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="interference">
+<h2>التحقق من التشويش</h2>
+<p>يمكن أن تضم مكتبتك الإشارات التي تعرفها مسبقًا، بما فيها مصادر التشويش. ولمعرفة ما إذا كانت إشارة تستقبلها تطابق إحداها، افتح <strong>البصمة</strong> &rsaquo; <strong>تحليل</strong> واضغط <strong>بدء التحليل</strong>. يرصد التطبيق الإشارة، ويبني بصمتها، ويقارنها بالمكتبة. وتقدّم النتيجة أقرب تطابق ودرجة تشابهه، أو <strong>مصدر تشويش غير معروف</strong> إذا لم يكن أي منها قريبًا بما يكفي؛ ويشرحها <strong>لماذا هذه النتيجة؟</strong>.</p>
+<p>هذه المقارنة <strong>تجريبية وغير معايَرة ميدانيًا</strong>: استخدمها مؤشرًا، وتحقق منها بالطيف والشلال وقياساتك الخاصة.</p>
+<figure class="shot"><img src="../img/ar/identify.jpg" alt="نتيجة تحليل تقارن الإشارة المستقبَلة بالمكتبة" width="1032" height="1376" loading="lazy"><figcaption>نتيجة تحليل مقارنة بالمكتبة.</figcaption></figure>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="free-pro">
+<h2>النسخة المجانية وPro</h2>
+<ul>
+  <li><strong>المجانية</strong>: كل الميزات (الطيف والشلال وفك التشكيل والقياسات والتسجيل وإعادة التشغيل والبصمات) في نطاق البث الإذاعي <bdi>FM</bdi>، أي <bdi>87.5&ndash;108 MHz</bdi>.</li>
+  <li><strong><bdi>Pro</bdi></strong>: الميزات نفسها على كل تردد يدعمه جهاز <bdi>HackRF One</bdi> لديك.</li>
+</ul>
+<p>عندما يتطلب إجراء ما Pro (تردد أو مدى تردد أو إعداد مسبق أو تسجيل خارج النطاق)، تشرح نافذة ذلك وتعرض عليك Pro؛ ويغلقها <strong>المتابعة في FM</strong>.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="buy-pro">
+<h2>شراء Pro</h2>
+<p>اضغط <strong>فتح Pro</strong> في النافذة، أو في <strong>الإعدادات</strong> &rsaquo; <strong><bdi>Spectrum Analyzer Diag Pro</bdi></strong>. السعر المعروض هو سعر <bdi>App Store</bdi> في بلدك. يتم الشراء مرة واحدة، دون اشتراك، عبر <bdi>Apple</bdi>؛ ويُفعَّل Pro بمجرد أن تؤكده <bdi>Apple</bdi>.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="restore">
+<h2>استعادة المشتريات</h2>
+<p>على جهاز <bdi>iPad</bdi> آخر مسجَّل الدخول فيه بحساب <bdi>Apple</bdi> نفسه، أو بعد إعادة تثبيت التطبيق، اضغط <strong>استعادة المشتريات</strong> في نافذة الشراء أو في <strong>الإعدادات</strong> &rsaquo; <strong><bdi>Spectrum Analyzer Diag Pro</bdi></strong>. وتتولى <bdi>Apple</bdi> طلبات الاسترداد عبر <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="privacy">
+<h2>الخصوصية</h2>
+<p>لا يجمع <bdi>Spectrum Analyzer Diag</bdi> أي بيانات شخصية: لا حساب، ولا إعلانات، ولا تحليلات، ولا تتبّع. تُعالَج الإشارات على <bdi>iPad</bdi>، وتبقى التسجيلات والبصمات والإعدادات عليه. ولا يُجري التطبيق أي اتصال بالشبكة من تلقاء نفسه، باستثناء متجر <bdi>App Store</bdi> من <bdi>Apple</bdi> لإتمام الشراء. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="safety">
+<h2>الاستقبال فقط والسلامة</h2>
+<ul>
+  <li><bdi>Spectrum Analyzer Diag</bdi> <strong>يستقبل فقط</strong>: لا يُرسل أي إشارة أبدًا.</li>
+  <li>لا يُجري أبدًا على <bdi>HackRF One</bdi> أي عملية إرسال (<bdi>TX</bdi>) أو تحديث للبرنامج الثابت أو كتابة في الذاكرة (<bdi>flash</bdi>) أو في <bdi>CPLD</bdi>: فهذه العمليات غير متاحة عمدًا.</li>
+  <li>يضع <strong><bdi>Bias Tee</bdi></strong> جهدًا مستمرًا على موصل الهوائي: لا تفعّله إلا لمعدات مصممة لذلك.</li>
+  <li>يخضع الاستقبال لقوانين بلدك: فقد لا يُسمح بالاستماع إلى بعض الإرسالات أو تسجيلها أو إفشائها.</li>
+</ul>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="troubleshooting">
+<h2>حل المشكلات</h2>
+<h3 id="tr-driver">لم يُكتشف برنامج التشغيل</h3>
+<p>تعرض الحالة <strong>لم يُكتشف أي HackRF</strong> رغم أن جهاز الاستقبال موصول: افتح الإعدادات &rsaquo; <bdi>Spectrum Analyzer Diag</bdi> &rsaquo; برامج التشغيل على <bdi>iPad</bdi> وتحقق من أن برنامج التشغيل مفعّل. وإذا لم يظهر التطبيق في الإعدادات، فافتحه مرة واحدة ثم ابحث مجددًا. بعد ذلك افصل <bdi>HackRF One</bdi> وأعد توصيله، واضغط <strong>تحديث الأجهزة</strong>.</p>
+<h3 id="tr-hackrf">لم يُكتشف HackRF One</h3>
+<ul>
+  <li>تحقق من أن الكابل ينقل البيانات (بعض الكابلات للشحن فقط) وأنه موصول بإحكام من الطرفين.</li>
+  <li>جرّب دون موزّع، أو بكابل أو محوّل آخر.</li>
+  <li>تحقق من أن مصابيح <bdi>LED</bdi> في <bdi>HackRF One</bdi> تضيء عند توصيله.</li>
+  <li>افصله، وانتظر بضع ثوانٍ، ثم أعد توصيله واضغط <strong>تحديث الأجهزة</strong>.</li>
+</ul>
+<h3 id="tr-spectrum">لا يظهر أي طيف</h3>
+<ul>
+  <li>تحقق من أن الحالة تعرض <strong>HackRF جاهز</strong>، ثم اضغط <strong>تشغيل</strong>.</li>
+  <li>طيف شبه مستوٍ: ارفع <bdi>LNA</bdi> ثم <bdi>VGA</bdi>، وتحقق من الهوائي، أو جرّب نطاق <bdi>FM</bdi> حيث المحطات قوية.</li>
+  <li>طيف غير مقروء: اضغط <strong>تلقائي</strong> في الأدوات الرسومية، أو <strong>إعادة الضبط</strong>.</li>
+  <li>قد يكون <strong>تجميد</strong> مفعّلًا: اضغطه مرة أخرى.</li>
+</ul>
+<h3 id="tr-audio">لا يوجد صوت</h3>
+<ul>
+  <li>تحقق من اختيار وضع في <strong>فك التشكيل</strong> ومن الضغط على <strong>تشغيل</strong> في هذا التبويب.</li>
+  <li>تحقق من <strong>كسب الصوت</strong> وزر كتم الصوت ومستوى صوت <bdi>iPad</bdi>.</li>
+  <li>أوقف <strong>كاتم الضوضاء</strong>، أو اخفض عتبته.</li>
+  <li>تحقق من أن القناة المفكوك تشكيلها (النطاق الظاهر على الطيف) واقعة على الإشارة، وأن الوضع ملائم لها (<bdi>WFM</bdi> لراديو <bdi>FM</bdi>).</li>
+</ul>
+<h3 id="tr-usb">انقطاع اتصال USB</h3>
+<p>إذا نُزع الكابل، تعرض الحالة <strong>أُزيل HackRF — أعد توصيله</strong>، ويتوقف الاستقبال، ويُغلق أي تسجيل جارٍ على نحو سليم. أعد توصيل جهاز الاستقبال، وانتظر ظهور <strong>HackRF جاهز</strong>، ثم اضغط <strong>تشغيل</strong> مجددًا.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="faq">
+<h2>الأسئلة الشائعة</h2>
+<h3>هل يعمل دون HackRF One؟</h3>
+<p>نعم، لإعادة تشغيل ملفات <bdi>IQ</bdi>: اختر <strong>إعادة تشغيل ملف IQ</strong> وحمّل تسجيلًا. أما الاستقبال المباشر فيتطلب <bdi>HackRF One</bdi>.</p>
+<h3>هل يمكنني استخدام جهاز استقبال RTL-SDR؟</h3>
+<p>لا. يدعم الإصدار <bdi>1.0.0</bdi> لنظام <bdi>iPadOS</bdi> جهاز <bdi>HackRF One</bdi> فقط.</p>
+<h3>هل يستطيع التطبيق الإرسال؟</h3>
+<p>لا. فهو يستقبل فقط، ولا يكتب أبدًا في البرنامج الثابت لجهاز الاستقبال.</p>
+<h3>هل Pro اشتراك؟</h3>
+<p>لا. إنه شراء لمرة واحدة، يمكنك استعادته على أجهزة <bdi>iPad</bdi> المسجَّل الدخول فيها بحساب <bdi>Apple</bdi> نفسه.</p>
+<h3>هل أحتاج إلى حساب أو اتصال بالإنترنت؟</h3>
+<p>لا حاجة إلى أي حساب. ولا يلزم الإنترنت إلا لمتجر <bdi>App Store</bdi>، لشراء Pro أو استعادته.</p>
+<h3>أين توجد تسجيلاتي؟</h3>
+<p>في مساحة تخزين التطبيق على <bdi>iPad</bdi>، أو في المجلد الذي اخترته عبر <strong>اختيار مجلد التسجيلات</strong>؛ ويعرضها تبويب <strong>التدفق</strong>.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="limitations">
+<h2>القيود المعروفة في الإصدار 1.0.0</h2>
+<ul>
+  <li>أجهزة الاستقبال <bdi>RTL-SDR</bdi> غير مدعومة على <bdi>iPadOS</bdi>.</li>
+  <li>لا يتوفر التحكم التلقائي في الكسب (<bdi>AGC</bdi>) مع <bdi>HackRF One</bdi>.</li>
+  <li>لا يوجد وضع <bdi>CW</bdi>؛ ولا تعرّف تلقائي على نوع التشكيل.</li>
+  <li>لا يمكن تعديل فهرس الترددات المُعدّة مسبقًا، ولا يمكنك حفظ إعداداتك المسبقة الخاصة.</li>
+  <li>لا تتكرر إعادة التشغيل تلقائيًا.</li>
+  <li>التسجيلات المحفوظة في مساحة التخزين الخاصة بالتطبيق لا تظهر في تطبيق الملفات.</li>
+  <li>يمكن نسخ السجلات من وحدة التحكم، لا حفظها في ملف.</li>
+  <li>تبقى بعض التسميات بالإنجليزية في كل اللغات (أسماء لوحات ألوان الشلال، و<bdi>&lt;&lt; 10s</bdi> / <bdi>&gt;&gt; 10s</bdi>)، وسطر التفاصيل التقنية تحت شريط العنوان باللغة الفرنسية.</li>
+  <li>مقارنة البصمات تجريبية وغير معايَرة ميدانيًا.</li>
+</ul>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<section id="contact">
+<h2>التواصل مع الدعم</h2>
+<p>راسلنا على <a href="mailto:mboti.dev@gmail.com">mboti.dev@gmail.com</a>. يُرجى ذكر طراز <bdi>iPad</bdi> وإصدار <bdi>iPadOS</bdi>، وإصدار التطبيق، وطريقة توصيل <bdi>HackRF One</bdi>، وما لاحظته. وتسرد صفحة <a href="support.html">الدعم</a> ما يساعدنا في ذلك.</p>
+<p class="top"><a href="#top">العودة إلى الأعلى</a></p>
+</section>
+
+<p class="note trademark"><bdi>HackRF</bdi> علامة تجارية لشركة <bdi>Great Scott Gadgets</bdi>. تطبيق <bdi>Spectrum Analyzer Diag</bdi> غير تابع لشركة <bdi>Great Scott Gadgets</bdi> ولا يحظى بتأييدها.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Spectrum Analyzer Diag"><ul><li><a href="./">الرئيسية</a></li><li><a href="guide.html" aria-current="page">دليل المستخدم</a></li><li><a href="support.html">الدعم</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></nav>
+    <p>&copy; 2026 <bdi>Belksiri</bdi>. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство пользователя — Spectrum Analyzer Diag</title>
+<meta name="description" content="Полное руководство пользователя Spectrum Analyzer Diag для iPad: подключение HackRF One, спектр, водопад, демодуляция, запись и воспроизведение IQ, радиочастотные отпечатки, Pro, устранение неполадок.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Spectrum Analyzer Diag">
+<meta property="og:title" content="Руководство пользователя — Spectrum Analyzer Diag">
+<meta property="og:description" content="Полное руководство пользователя Spectrum Analyzer Diag для iPad: подключение HackRF One, спектр, водопад, демодуляция, запись и воспроизведение IQ, радиочастотные отпечатки, Pro, устранение неполадок.">
+<meta property="og:url" content="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ru/guide.html">
+<meta property="og:image" content="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/icon.png">
+<link rel="canonical" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ru/guide.html">
+<link rel="alternate" hreflang="en" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/guide.html">
+<link rel="alternate" hreflang="fr" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/fr/guide.html">
+<link rel="alternate" hreflang="de" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/de/guide.html">
+<link rel="alternate" hreflang="es" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/es/guide.html">
+<link rel="alternate" hreflang="it" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/it/guide.html">
+<link rel="alternate" hreflang="pt-PT" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/pt/guide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/pt-br/guide.html">
+<link rel="alternate" hreflang="ru" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ru/guide.html">
+<link rel="alternate" hreflang="ar" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/ar/guide.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/zh/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://mboti.github.io/belksiri-scan/spectrum-analyzer-diag/guide.html">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../spectrum.css">
+<link rel="icon" type="image/png" sizes="256x256" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="../icon.png" alt="" width="26" height="26">
+      <span>Spectrum Analyzer <span class="accent">Diag</span></span>
+    </a>
+    <nav aria-label="Spectrum Analyzer Diag"><ul><li><a href="./">Главная</a></li><li><a href="guide.html" aria-current="page">Руководство пользователя</a></li><li><a href="support.html">Поддержка</a></li><li><a href="privacy.html">Политика конфиденциальности</a></li></ul></nav>
+    <details class="lang">
+      <summary aria-label="Язык">Русский</summary>
+      <nav aria-label="Язык"><ul><li><a href="../guide.html" hreflang="en" lang="en">English</a></li><li><a href="../fr/guide.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../de/guide.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/guide.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/guide.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pt/guide.html" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="../pt-br/guide.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../ru/guide.html" hreflang="ru" lang="ru" aria-current="true">Русский</a></li><li><a href="../ar/guide.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../zh/guide.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li></ul></nav>
+    </details>
+  </div>
+</header>
+
+<main id="main" class="wrap wide">
+<h1 id="top">Руководство пользователя</h1>
+<p class="lead">Это руководство описывает Spectrum Analyzer Diag 1.0.0 для iPad с HackRF One. Названия, выделенные <strong>жирным</strong>, приведены так, как они выглядят в русском интерфейсе приложения; язык интерфейса можно сменить (вкладка «Настройки» &rsaquo; «Язык»).</p>
+<p class="note">Снимки экрана сделаны в симуляторе iPad во время воспроизведения записи IQ: в симуляторе нет USB, поэтому приёмник на них не подключён.</p>
+<nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Содержание</h2><ol><li><a href="#quick-start">Быстрый старт</a></li><li><a href="#overview">Что такое Spectrum Analyzer Diag</a></li><li><a href="#hardware">Что понадобится</a></li><li><a href="#hackrf-one">Совместимость с HackRF One</a></li><li><a href="#install">Установка приложения</a></li><li><a href="#driver">Включение драйвера в настройках iPad</a></li><li><a href="#connect">Подключение и обнаружение HackRF One</a></li><li><a href="#reception">Запуск и остановка приёма</a></li><li><a href="#frequency">Выбор центральной частоты</a></li><li><a href="#sample-rate">Выбор частоты дискретизации</a></li><li><a href="#span">Полоса обзора и масштабирование</a></li><li><a href="#gain">Усиление и усилитель</a></li><li><a href="#spectrum">Как читать спектр</a></li><li><a href="#waterfall">Как читать водопад</a></li><li><a href="#markers">Маркеры</a></li><li><a href="#peaks">Поиск пиков</a></li><li><a href="#demodulation">Демодуляция: AM, FM, NFM, WFM, USB, LSB</a></li><li><a href="#audio">Звук и шумоподавитель</a></li><li><a href="#presets">Частотные предустановки</a></li><li><a href="#recording">Запись сигналов IQ</a></li><li><a href="#replay">Загрузка и воспроизведение записи</a></li><li><a href="#analysis">Анализ сигнала</a></li><li><a href="#fingerprint-create">Создание отпечатка</a></li><li><a href="#library">Библиотека отпечатков</a></li><li><a href="#interference">Проверка на помехи</a></li><li><a href="#free-pro">Бесплатная версия и Pro</a></li><li><a href="#buy-pro">Покупка Pro</a></li><li><a href="#restore">Восстановление покупок</a></li><li><a href="#privacy">Конфиденциальность</a></li><li><a href="#safety">Только приём и безопасность</a></li><li><a href="#troubleshooting">Устранение неполадок</a></li><li><a href="#faq">Часто задаваемые вопросы</a></li><li><a href="#limitations">Известные ограничения версии 1.0.0</a></li><li><a href="#contact">Связь со службой поддержки</a></li></ol></nav>
+
+<section id="quick-start">
+<h2>Быстрый старт</h2>
+<ol>
+  <li>Установите Spectrum Analyzer Diag из App Store и откройте его один раз.</li>
+  <li>Откройте на iPad <strong>Настройки</strong> &rsaquo; <strong>Spectrum Analyzer Diag</strong> &rsaquo; <strong>Драйверы</strong> и включите драйвер.</li>
+  <li>Подключите HackRF One к порту USB-C iPad.</li>
+  <li>В приложении откройте меню источника в строке заголовка и выберите <strong>HackRF</strong>. Дождитесь сообщения <strong>HackRF готов</strong> под строкой заголовка.</li>
+  <li>Нажмите <strong>Пуск</strong>. Появятся спектр и водопад с центром на 100 МГц.</li>
+  <li>Нажмите на станцию в спектре, чтобы настроиться на неё, выберите <strong>WFM</strong> на вкладке <strong>Демод.</strong> и нажмите там <strong>Пуск</strong>, чтобы её слушать.</li>
+</ol>
+<p>Оборудования пока нет? Выберите источник <strong>Воспроизведение файла IQ</strong> и загрузите запись: всё, кроме приёма в реальном времени, работает так же.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="overview">
+<h2>Что такое Spectrum Analyzer Diag</h2>
+<p>Spectrum Analyzer Diag превращает iPad в анализатор радиоспектра. HackRF One принимает радиосигналы, а приложение показывает их в виде <strong>спектра</strong> (зависимость уровня от частоты) и <strong>водопада</strong> (спектр во времени), демодулирует их, чтобы вы могли их слушать, измеряет, записывает в файлы IQ и строит радиочастотные отпечатки, с которыми можно сравнивать сигналы позже.</p>
+<p>На экране есть строка заголовка (источник, <strong>Обновить устройства</strong>, статус), панель инструментов над графиками, спектр над водопадом и вкладки управления слева: <strong>Радио</strong>, <strong>DSP</strong>, <strong>Демод.</strong>, <strong>Поток</strong>, <strong>Отпечаток</strong>, <strong>Статус</strong>, <strong>Панель</strong> и <strong>Настройки</strong>. На узком экране вкладки открываются с помощью ручки внизу.</p>
+<figure class="shot"><img src="../img/ru/hero.jpg" alt="Главный экран: вкладки слева, панель инструментов, спектр и водопад" width="1032" height="1376" loading="lazy"><figcaption>Главный экран во время воспроизведения FM-записи.</figcaption></figure>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="hardware">
+<h2>Что понадобится</h2>
+<ul>
+  <li><strong>iPad</strong>: iPad с чипом серии M (M1 или новее) и iPadOS 16 или новее. Такие iPad поддерживают USB-драйверы (DriverKit), необходимые для приёма. На других iPad приложение по-прежнему воспроизводит файлы IQ.</li>
+  <li><strong>Приёмник</strong>: HackRF One. Эта версия поддерживает только HackRF One; приёмники RTL-SDR в версии 1.0.0 для iPadOS не поддерживаются.</li>
+  <li><strong>Кабель или адаптер</strong>: у HackRF One порт micro-USB. Используйте кабель USB-C — micro-USB или адаптер USB-C с подходящим кабелем. Лучше взять короткий качественный кабель для передачи данных; хаб подойдёт, если он передаёт данные и обеспечивает достаточное питание.</li>
+  <li><strong>Антенна</strong>: антенна, подходящая для нужного диапазона, подключённая к антенному разъёму HackRF One.</li>
+</ul>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="hackrf-one">
+<h2>Совместимость с HackRF One</h2>
+<p>Приложение работает с HackRF One через собственный USB-драйвер, входящий в состав приложения. Оно использует приёмник как есть: никогда не передаёт сигналы и никогда не записывает ничего в его прошивку или CPLD. Можно настраиваться на частоты от 1 МГц до 6 ГГц (в Pro; бесплатная версия ограничена FM-диапазоном).</p>
+<p>Для HackRF One доступны частоты дискретизации 2, 4, 5, 8, 10, 12,5, 16 и 20 MS/s.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="install">
+<h2>Установка приложения</h2>
+<p>Установите Spectrum Analyzer Diag из App Store и откройте его один раз: iPadOS показывает драйвер приложения в настройках только после того, как приложение было открыто. Учётная запись не нужна, другие приложения тоже не требуются.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="driver">
+<h2>Включение драйвера в настройках iPad</h2>
+<ol>
+  <li>Откройте на iPad приложение <strong>Настройки</strong>.</li>
+  <li>Прокрутите список приложений до <strong>Spectrum Analyzer Diag</strong>.</li>
+  <li>Откройте <strong>Драйверы</strong> и включите драйвер.</li>
+</ol>
+<p>Это нужно сделать один раз. Если HackRF не найден, приложение показывает кнопку <strong>Открыть Настройки</strong>, которая открывает его собственную страницу в настройках iPad: iPadOS не позволяет приложению открыть переключатель драйвера напрямую.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="connect">
+<h2>Подключение и обнаружение HackRF One</h2>
+<ol>
+  <li>Подключите HackRF One к порту USB-C iPad.</li>
+  <li>Выберите <strong>HackRF</strong> в меню источника в строке заголовка. Приложение найдёт приёмник и подключится к нему автоматически.</li>
+  <li>Чтобы повторить поиск после подключения, нажмите <strong>Обновить устройства</strong> в строке заголовка.</li>
+</ol>
+<p>Строка под заголовком показывает текущее состояние:</p>
+<ul>
+  <li><strong>Проверка драйвера HackRF…</strong>, затем <strong>HackRF обнаружен</strong>, <strong>Подключение к HackRF…</strong> и <strong>HackRF готов</strong>: можно начинать.</li>
+  <li><strong>HackRF не обнаружен</strong>: приёмник не подключён или драйвер не включён (см. <a href="#tr-driver">Драйвер не обнаружен</a>).</li>
+  <li><strong>HackRF отключён — подключите его снова</strong>: кабель был отсоединён.</li>
+  <li><strong>HackRF не поддерживается на этом устройстве</strong>: этот iPad не может использовать USB-драйверы.</li>
+</ul>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="reception">
+<h2>Запуск и остановка приёма</h2>
+<p>Когда в строке состояния отображается <strong>HackRF готов</strong>, нажмите <strong>Пуск</strong> на панели инструментов. Кнопка сменится на <strong>Стоп</strong>; нажмите её, чтобы остановить приём. Если идёт запись IQ, <strong>Стоп</strong> сначала корректно завершает запись, а затем приём.</p>
+<p>На панели инструментов есть два набора инструментов: переключатель слева переходит между инструментами <strong>захвата / воспроизведения</strong> (Пуск, Записать, управление воспроизведением) и <strong>графическими инструментами</strong> (измерения, шкала, пики, маркеры).</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="frequency">
+<h2>Выбор центральной частоты</h2>
+<p>На вкладке <strong>Радио</strong> значение <strong>Центральная частота</strong> редактируется поразрядно:</p>
+<ul>
+  <li>нажмите на цифру и введите новое значение с клавиатуры, затем подтвердите;</li>
+  <li>проведите по цифре вверх или вниз, чтобы изменить её на шаг соответствующего разряда;</li>
+  <li>выберите рядом кГц, МГц или ГГц, чтобы сменить единицу отображения.</li>
+</ul>
+<p>Можно также <strong>нажать на спектр или водопад</strong>: центр переместится на выбранную частоту, а масштаб останется прежним. Если включён ровно один маркер, нажатие перемещает маркер.</p>
+<p>В бесплатной версии центральная частота остаётся в пределах 87,5&ndash;108 МГц; при выборе частоты за пределами диапазона приложение предлагает Pro.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="sample-rate">
+<h2>Выбор частоты дискретизации</h2>
+<p>По умолчанию для параметра <strong>Частота дискретизации</strong> выбрано <strong>Автоматически</strong>: приложение подбирает наименьшую частоту, покрывающую полосу обзора, — не менее 8 MS/s с HackRF One. Отключите <strong>Автоматически</strong>, чтобы самостоятельно выбрать 2, 4, 5, 8, 10, 12,5, 16 или 20 MS/s. Полезная полоса составляет около 90&nbsp;% частоты дискретизации.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="span">
+<h2>Полоса обзора и масштабирование</h2>
+<p><strong>Полоса обзора</strong> — это ширина отображаемого участка спектра (по умолчанию 2 МГц); рядом показаны начальная и конечная частоты. Полоса обзора не может превышать частоту дискретизации (20 МГц в автоматическом режиме); если её приходится уменьшить, приложение сообщает об этом.</p>
+<p>На графике: <strong>сведите или разведите пальцы</strong>, чтобы изменить масштаб, <strong>проведите</strong>, чтобы перемещаться по частотам, <strong>дважды нажмите</strong>, чтобы снова увидеть всю полосу обзора. В графических инструментах кнопка <strong>Масштаб</strong> также возвращает полную полосу обзора.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="gain">
+<h2>Усиление и усилитель</h2>
+<p>Для HackRF One на вкладке <strong>Радио</strong> доступны:</p>
+<ul>
+  <li><strong>LNA</strong>: от 0 до 40 дБ с шагом 8 дБ (по умолчанию 16 дБ);</li>
+  <li><strong>VGA</strong>: от 0 до 62 дБ с шагом 2 дБ (по умолчанию 16 дБ);</li>
+  <li><strong>Усилитель</strong>: встроенный ВЧ-усилитель HackRF One, по умолчанию выключен;</li>
+  <li><strong>Bias Tee</strong>: подаёт постоянное питание на антенный разъём, по умолчанию выключен. Включайте его только для активной антенны или внешнего LNA, которым оно нужно.</li>
+</ul>
+<p>Автоматической регулировки усиления (АРУ) для HackRF One нет: усиление настраивается вручную. Начните с малых значений и увеличивайте сначала LNA, затем VGA, пока сигналы не будут чётко выделяться над шумом, но весь спектр при этом не поднимется — это признак перегрузки.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="spectrum">
+<h2>Как читать спектр</h2>
+<p>Спектр показывает уровень принимаемого сигнала (в дБ, по вертикали) в зависимости от частоты (по горизонтали). Станция выглядит как пик; ровное дно — это уровень шумов.</p>
+<ul>
+  <li><strong>Инфо</strong> (графические инструменты) показывает <strong>Частота пика</strong>, <strong>Уровень пика</strong>, <strong>Уровень шумов</strong>, <strong>Занимаемая полоса</strong> и <strong>Мощность в канале</strong>.</li>
+  <li><strong>Масштаб</strong>: <strong>Авто</strong> подгоняет вертикальную шкалу под сигнал, <strong>Диапазон</strong> задаёт её в пределах от 0 до &minus;120 дБ, <strong>Сбросить</strong> восстанавливает значения по умолчанию.</li>
+  <li><strong>Заморозить</strong> оставляет текущую кривую на экране для сравнения; <strong>Очистить</strong> убирает её.</li>
+  <li>На вкладке <strong>DSP</strong>: размер БПФ (от 512 до 16384), окно (по умолчанию Ханна), усреднение (выключено или экспоненциальное) и частота кадров.</li>
+</ul>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="waterfall">
+<h2>Как читать водопад</h2>
+<p>Водопад показывает спектр во времени: каждая новая строка появляется сверху, а цвет отражает уровень — от тёмного (шум) до яркого (сильный сигнал). Постоянно работающая станция рисует вертикальную полосу, кратковременная передача оставляет короткий след.</p>
+<p>На вкладке <strong>DSP</strong> можно сменить палитру (Deep Spectrum, Jet, Turbo, Grayscale), скорость (от 5 до 60 строк в секунду) и число хранимых строк. <strong>Очистить водопад</strong> очищает его. Перетащите полосу между спектром и водопадом, чтобы иначе распределить место на экране.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="markers">
+<h2>Маркеры</h2>
+<p>В графических инструментах кнопки <strong>M1</strong> и <strong>M2</strong> включают и выключают два маркера. Маркер показывает частоту и уровень в своей точке со скользящим усреднением; перетащите его, чтобы переместить. Если включены оба маркера, отображается разница частот (&Delta;f) и уровней между ними.</p>
+<figure class="shot"><img src="../img/ru/analysis.jpg" alt="Два маркера на FM-станции с удержанием пиков" width="1032" height="1376" loading="lazy"><figcaption>Маркеры M1 и M2, удержание пиков и измерения.</figcaption></figure>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="peaks">
+<h2>Поиск пиков</h2>
+<p><strong>Найти</strong> перемещает M1 на самый сильный пик выше порога. <strong>Порог</strong> задаёт этот порог (от &minus;140 до 0 дБ). <strong>Удержание</strong> рисует максимальный уровень, достигнутый на каждой частоте, — это помогает поймать кратковременные сигналы; <strong>Сбросить удержание</strong> начинает его заново. <strong>Сбросить</strong> удаляет все маркеры.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="demodulation">
+<h2>Демодуляция: AM, FM, NFM, WFM, USB, LSB</h2>
+<p>На вкладке <strong>Демод.</strong> выберите <strong>Режим</strong>, затем нажмите <strong>Пуск</strong> на этой вкладке (приём или воспроизведение уже должны идти). Демодулируемый канал отображается на спектре в виде полосы с центром на центральной частоте.</p>
+<ul>
+  <li><strong>WFM</strong>: FM-радиовещание (по умолчанию 180 кГц), с параметром <strong>Коррекция предыскажений</strong>: Европа 50&nbsp;мкс или Северная Америка 75&nbsp;мкс.</li>
+  <li><strong>FM</strong> и <strong>NFM</strong>: узкополосная FM, например для раций.</li>
+  <li><strong>AM</strong>: авиадиапазон и AM-радиовещание.</li>
+  <li><strong>USB</strong> и <strong>LSB</strong>: однополосная модуляция, используемая радиолюбителями.</li>
+</ul>
+<p><strong>Полоса канала</strong> задаёт ширину демодулируемого канала в пределах, допустимых для каждого режима.</p>
+<figure class="shot"><img src="../img/ru/demod.jpg" alt="Вкладка «Демод.» с работающим режимом WFM и полосой канала на спектре" width="1032" height="1376" loading="lazy"><figcaption>Демодуляция WFM сигнала FM-станции.</figcaption></figure>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="audio">
+<h2>Звук и шумоподавитель</h2>
+<p>В разделе <strong>Звук и шумоподавитель</strong>: <strong>Усиление звука</strong> (от 0 до 100&nbsp;%) и кнопка отключения звука регулируют громкость. <strong>Шумоподавитель</strong> отключает звук, пока сигнал ниже заданного порога (от &minus;140 до 0 dBFS); значок показывает, открыт он или закрыт. Громкость самого iPad тоже учитывается.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="presets">
+<h2>Частотные предустановки</h2>
+<p>Кнопка <strong>Радиочастотные предустановки</strong> рядом с полем <strong>Центральная частота</strong> открывает каталог, упорядоченный по службам, диапазонам и каналам: FM Broadcast, AM Broadcast, Airband VHF, ADS-B, Marine VHF, AIS, PMR446, ISM, LoRa, Wi-Fi, GSM, LTE, 5G NR, GNSS, Amateur Radio и NOAA APT. Найдите нужное по названию или частоте и выберите канал: центральная частота будет установлена автоматически, а режим, полоса обзора и полоса канала останутся прежними.</p>
+<p>В бесплатной версии в каталоге представлен FM-диапазон, а отдельная строка напоминает, что остальные диапазоны доступны в Pro. Предустановки недоступны во время воспроизведения файла IQ, а каталог нельзя редактировать.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="recording">
+<h2>Запись сигналов IQ</h2>
+<p>Во время приёма нажмите <strong>Записать</strong> на панели инструментов. Индикатор показывает длительность и объём записанных данных. Нажмите <strong>Стоп запись</strong>, чтобы остановить запись: файл корректно закрывается, а его описание сохраняется. Остановка приёма тоже корректно завершает запись.</p>
+<ul>
+  <li>Каждая запись состоит из двух файлов: файла <code>.iq</code> (необработанные отсчёты IQ, 8 бит со знаком, I и Q чередуются) и файла <code>.json</code> с её сведениями (частота, частота дискретизации, дата, приёмник).</li>
+  <li>Записи сохраняются в хранилище приложения на iPad; кнопка <strong>Выбрать папку записей</strong> на вкладке <strong>Поток</strong> позволяет выбрать другую папку.</li>
+  <li>Запись IQ занимает много места: 2 байта на отсчёт, то есть около 40 МБ в секунду при 20 MS/s. Приложение не начнёт запись без достаточного свободного места и само остановит её, если место закончится, приёмник будет отключён или приложение уйдёт в фон.</li>
+  <li>Запись недоступна во время воспроизведения, а в бесплатной версии ограничена FM-диапазоном.</li>
+</ul>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="replay">
+<h2>Загрузка и воспроизведение записи</h2>
+<p>Выберите источник <strong>Воспроизведение файла IQ</strong>, затем нажмите <strong>Загрузить</strong> и выберите файл <code>.iq</code> или <code>.json</code> записи (второй файл находится по имени). У записей в списке вкладка <strong>Поток</strong> &rsaquo; <strong>Запись и воспроизведение</strong> тоже есть кнопка <strong>Загрузить</strong>.</p>
+<ul>
+  <li><strong>Воспроизвести</strong> запускает воспроизведение; <strong>Пауза</strong> и <strong>Продолжить</strong> приостанавливают и возобновляют его.</li>
+  <li><strong>Стоп</strong> завершает его и возвращает в начало; <strong>Перезапустить</strong> воспроизводит запись с начала.</li>
+  <li><strong>&lt;&lt; 10s</strong> и <strong>&gt;&gt; 10s</strong> перематывают на десять секунд назад или вперёд; ползунок на спектре позволяет перейти в любую точку.</li>
+</ul>
+<p>Во время воспроизведения частота и частота дискретизации берутся из записи, а элементы управления приёмником скрыты. Демодуляция, измерения и отпечатки работают так же, как при приёме в реальном времени. В бесплатной версии для записи с центром за пределами FM-диапазона приложение предлагает Pro.</p>
+<figure class="shot"><img src="../img/ru/replay_panel.jpg" alt="Элементы управления воспроизведением и вкладка «Поток» во время воспроизведения" width="1032" height="1376" loading="lazy"><figcaption>Элементы управления воспроизведением и состояние потока.</figcaption></figure>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="analysis">
+<h2>Анализ сигнала</h2>
+<p>Для быстрой оценки включите <strong>Инфо</strong>: частота и уровень пика, уровень шумов, занимаемая полоса и мощность в канале обновляются непрерывно. Поставьте маркеры на интересующие вас участки, чтобы узнать их точную частоту и уровень.</p>
+<p>Вкладка <strong>Отпечаток</strong> &rsaquo; <strong>Анализировать</strong> позволяет пойти дальше: приложение некоторое время наблюдает за сигналом и измеряет, в частности, занимаемую полосу, полосы по уровню 3 дБ и 6 дБ, относительное отношение сигнал/шум, коэффициент заполнения и пакеты. Тип модуляции приложение автоматически не распознаёт.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="fingerprint-create">
+<h2>Создание отпечатка</h2>
+<p>Радиочастотный отпечаток — это описание сигнала, построенное по нескольким захватам, с которым можно сравнивать последующие приёмы.</p>
+<ol>
+  <li>Настройтесь на сигнал (в реальном времени или при воспроизведении) и откройте <strong>Отпечаток</strong> &rsaquo; <strong>Новая сигнатура</strong>.</li>
+  <li><strong>Описать</strong>: задайте название и категорию; включите <strong>Частотная область</strong>, чтобы ограничить отпечаток частью спектра.</li>
+  <li><strong>Получить</strong>: нажмите <strong>Пуск</strong> и не меняйте частоту, пока приложение наблюдает за сигналом в несколько проходов.</li>
+  <li><strong>Проверить</strong>: оцените показатель качества и число принятых захватов; если качество слишком низкое, нажмите <strong>Перезапустить</strong>.</li>
+  <li><strong>Сохранить отпечаток</strong>: он попадёт в вашу библиотеку.</li>
+</ol>
+<figure class="shot"><img src="../img/ru/signature.jpg" alt="Шаг «Проверить» нового отпечатка с показателем качества" width="1032" height="1376" loading="lazy"><figcaption>Новый отпечаток, готовый к сохранению.</figcaption></figure>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="library">
+<h2>Библиотека отпечатков</h2>
+<p><strong>Отпечаток</strong> &rsaquo; <strong>Библиотека</strong> содержит список ваших отпечатков. Ищите по названию, категории или описанию, фильтруйте по категории и открывайте отпечаток, чтобы увидеть его сведения (частота, ширина, захваты, качество). Кнопки <strong>Изменить</strong> и <strong>Удалить</strong> служат для управления ими; <strong>Экспорт</strong> сохраняет отпечаток в файл <code>.rffp</code>, а <strong>Импорт</strong> добавляет отпечаток в библиотеку.</p>
+<figure class="shot"><img src="../img/ru/library.jpg" alt="Библиотека отпечатков с одним сохранённым отпечатком и его сведениями" width="1032" height="1376" loading="lazy"><figcaption>Библиотека и сведения об отпечатке.</figcaption></figure>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="interference">
+<h2>Проверка на помехи</h2>
+<p>В библиотеке можно хранить уже известные вам сигналы, в том числе источники помех. Чтобы узнать, совпадает ли принимаемый сигнал с одним из них, откройте <strong>Отпечаток</strong> &rsaquo; <strong>Анализировать</strong> и нажмите <strong>Начать анализ</strong>. Приложение наблюдает за сигналом, строит его отпечаток и сравнивает его с библиотекой. В результате выводится ближайшее совпадение и степень сходства или <strong>Неизвестный источник помех</strong>, если ничего достаточно близкого нет; <strong>Почему такой результат?</strong> объясняет вывод.</p>
+<p>Сравнение является <strong>экспериментальным и не откалибровано в реальных условиях</strong>: используйте его как подсказку и подтверждайте результат по спектру, водопаду и собственным измерениям.</p>
+<figure class="shot"><img src="../img/ru/identify.jpg" alt="Результат анализа: сравнение принимаемого сигнала с библиотекой" width="1032" height="1376" loading="lazy"><figcaption>Результат анализа в сравнении с библиотекой.</figcaption></figure>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="free-pro">
+<h2>Бесплатная версия и Pro</h2>
+<ul>
+  <li><strong>Бесплатная версия</strong>: все функции (спектр, водопад, демодуляция, измерения, запись, воспроизведение, отпечатки) в FM-радиовещательном диапазоне 87,5&ndash;108 МГц.</li>
+  <li><strong>Pro</strong>: те же функции на всех частотах, которые поддерживает ваш HackRF One.</li>
+</ul>
+<p>Когда для действия нужна версия Pro (частота, полоса обзора, предустановка или запись за пределами диапазона), открывается окно с пояснением и предложением Pro; кнопка <strong>Продолжить в FM</strong> закрывает его.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="buy-pro">
+<h2>Покупка Pro</h2>
+<p>Нажмите <strong>Открыть Pro</strong> в этом окне или в разделе <strong>Настройки</strong> &rsaquo; <strong>Spectrum Analyzer Diag Pro</strong>. Отображается цена App Store вашей страны. Покупка совершается один раз, без подписки, через Apple; Pro активируется сразу после подтверждения от Apple.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="restore">
+<h2>Восстановление покупок</h2>
+<p>На другом iPad с той же учётной записью Apple или после переустановки приложения нажмите <strong>Восстановить покупки</strong> в окне покупки или в разделе <strong>Настройки</strong> &rsaquo; <strong>Spectrum Analyzer Diag Pro</strong>. Возвратами средств занимается Apple на сайте <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="privacy">
+<h2>Конфиденциальность</h2>
+<p>Spectrum Analyzer Diag не собирает персональные данные: без учётной записи, без рекламы, без аналитики, без отслеживания. Сигналы обрабатываются на iPad; записи, отпечатки и настройки остаются на нём. Приложение само не устанавливает сетевых соединений, за исключением обращения к App Store Apple при покупке. Подробности — в <a href="privacy.html">Политике конфиденциальности</a>.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="safety">
+<h2>Только приём и безопасность</h2>
+<ul>
+  <li>Spectrum Analyzer Diag <strong>работает только на приём</strong>: оно никогда не передаёт никаких сигналов.</li>
+  <li>Оно никогда не выполняет с HackRF One операции передачи (TX), обновления прошивки, прошивки флеш-памяти или CPLD: эти функции намеренно отсутствуют.</li>
+  <li><strong>Bias Tee</strong> подаёт постоянное напряжение на антенный разъём: включайте его только для оборудования, рассчитанного на это.</li>
+  <li>Радиоприём регулируется законодательством вашей страны: некоторые передачи запрещено прослушивать, записывать или разглашать.</li>
+</ul>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="troubleshooting">
+<h2>Устранение неполадок</h2>
+<h3 id="tr-driver">Драйвер не обнаружен</h3>
+<p>В строке состояния отображается <strong>HackRF не обнаружен</strong>, хотя приёмник подключён: откройте Настройки &rsaquo; Spectrum Analyzer Diag &rsaquo; Драйверы на iPad и проверьте, что драйвер включён. Если приложения нет в настройках, откройте его один раз и проверьте снова. Затем отключите и снова подключите HackRF One и нажмите <strong>Обновить устройства</strong>.</p>
+<h3 id="tr-hackrf">HackRF One не обнаружен</h3>
+<ul>
+  <li>Убедитесь, что кабель передаёт данные (некоторые кабели предназначены только для зарядки) и надёжно подключён с обеих сторон.</li>
+  <li>Попробуйте без хаба или с другим кабелем или адаптером.</li>
+  <li>Проверьте, загораются ли светодиоды HackRF One при подключении.</li>
+  <li>Отключите его, подождите несколько секунд, подключите снова и нажмите <strong>Обновить устройства</strong>.</li>
+</ul>
+<h3 id="tr-spectrum">Нет спектра</h3>
+<ul>
+  <li>Убедитесь, что в строке состояния отображается <strong>HackRF готов</strong>, затем нажмите <strong>Пуск</strong>.</li>
+  <li>Спектр почти плоский: увеличьте сначала LNA, затем VGA, проверьте антенну или попробуйте FM-диапазон, где станции сильные.</li>
+  <li>Спектр невозможно прочитать: нажмите <strong>Авто</strong> в графических инструментах или <strong>Сбросить</strong>.</li>
+  <li>Возможно, включено <strong>Заморозить</strong>: нажмите эту кнопку ещё раз.</li>
+</ul>
+<h3 id="tr-audio">Нет звука</h3>
+<ul>
+  <li>Убедитесь, что на вкладке <strong>Демод.</strong> выбран режим и на этой вкладке нажата кнопка <strong>Пуск</strong>.</li>
+  <li>Проверьте <strong>Усиление звука</strong>, кнопку отключения звука и громкость iPad.</li>
+  <li>Выключите <strong>Шумоподавитель</strong> или понизьте его порог.</li>
+  <li>Убедитесь, что демодулируемый канал (полоса на спектре) находится на сигнале и что режим ему подходит (WFM для FM-радио).</li>
+</ul>
+<h3 id="tr-usb">Отключение USB</h3>
+<p>Если кабель отсоединён, в строке состояния отображается <strong>HackRF отключён — подключите его снова</strong>, приём останавливается, а идущая запись корректно закрывается. Подключите приёмник снова, дождитесь <strong>HackRF готов</strong> и снова нажмите <strong>Пуск</strong>.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="faq">
+<h2>Часто задаваемые вопросы</h2>
+<h3>Работает ли приложение без HackRF One?</h3>
+<p>Да, для воспроизведения файлов IQ: выберите <strong>Воспроизведение файла IQ</strong> и загрузите запись. Для приёма в реальном времени нужен HackRF One.</p>
+<h3>Можно ли использовать приёмник RTL-SDR?</h3>
+<p>Нет. Версия 1.0.0 для iPadOS поддерживает только HackRF One.</p>
+<h3>Может ли приложение передавать сигналы?</h3>
+<p>Нет. Оно работает только на приём и никогда не записывает ничего в прошивку приёмника.</p>
+<h3>Pro — это подписка?</h3>
+<p>Нет. Это разовая покупка, которую можно восстановить на ваших iPad с той же учётной записью Apple.</p>
+<h3>Нужны ли учётная запись или подключение к интернету?</h3>
+<p>Учётная запись не нужна. Интернет требуется только для App Store — чтобы купить или восстановить Pro.</p>
+<h3>Где хранятся мои записи?</h3>
+<p>В хранилище приложения на iPad или в папке, выбранной с помощью <strong>Выбрать папку записей</strong>; их список есть на вкладке <strong>Поток</strong>.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="limitations">
+<h2>Известные ограничения версии 1.0.0</h2>
+<ul>
+  <li>Приёмники RTL-SDR в iPadOS не поддерживаются.</li>
+  <li>Нет автоматической регулировки усиления (АРУ) для HackRF One.</li>
+  <li>Нет режима CW; нет автоматического распознавания модуляции.</li>
+  <li>Каталог частотных предустановок нельзя редактировать, и сохранять собственные предустановки нельзя.</li>
+  <li>Воспроизведение не зацикливается.</li>
+  <li>Записи, хранящиеся в собственном хранилище приложения, не отображаются в приложении «Файлы».</li>
+  <li>Журналы можно скопировать из консоли, но не сохранить в файл.</li>
+  <li>Некоторые подписи остаются на английском языке во всех языках интерфейса (названия палитр водопада, &lt;&lt; 10s / &gt;&gt; 10s), а строка технических сведений под заголовком отображается на французском.</li>
+  <li>Сравнение отпечатков является экспериментальным и не откалибровано в реальных условиях.</li>
+</ul>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<section id="contact">
+<h2>Связь со службой поддержки</h2>
+<p>Пишите на <a href="mailto:mboti.dev@gmail.com">mboti.dev@gmail.com</a>. Укажите модель iPad и версию iPadOS, версию приложения, способ подключения HackRF One и то, что вы наблюдали. На странице <a href="support.html">Поддержка</a> перечислено, что поможет разобраться.</p>
+<p class="top"><a href="#top">Наверх</a></p>
+</section>
+
+<p class="note trademark">HackRF — товарный знак Great Scott Gadgets. Приложение Spectrum Analyzer Diag не связано с Great Scott Gadgets и не одобрено этой компанией.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Spectrum Analyzer Diag"><ul><li><a href="./">Главная</a></li><li><a href="guide.html" aria-current="page">Руководство пользователя</a></li><li><a href="support.html">Поддержка</a></li><li><a href="privacy.html">Политика конфиденциальности</a></li></ul></nav>
+    <p>&copy; 2026 Belksiri. Все права защищены.</p>
+  </div>
+</footer>
+
+</body>
+</html>
